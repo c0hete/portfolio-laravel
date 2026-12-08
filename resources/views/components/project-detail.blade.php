@@ -44,7 +44,7 @@
             <h2 class="text-3xl xl:text-4xl font-bold text-slate-100 tracking-tight">{{ $project->title }}</h2>
         @endunless
         <p class="{{ $compact ? '' : 'mt-3' }} font-mono text-[10px] md:text-[11px] text-slate-500 uppercase tracking-widest flex items-center gap-2 border-b border-white/5 pb-4">
-            <span class="text-cyan-500/40">ROLE::</span>
+            <span class="text-cyan-500/60">Rol</span>
             <span class="text-slate-300 font-medium">{{ $project->role }}</span>
         </p>
     </div>

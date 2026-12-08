@@ -1,176 +1,165 @@
 @extends('layouts.app')
 
-@section('title', 'Sobre mí — José Alvarado Mazzei')
-@section('description', 'Analista Programador (INACAP) y Full Stack Developer con 3+ años en Laravel/PHP, en transición a DevSecOps. Experiencia en infraestructura Linux, CI/CD seguro y cloud. Disponible para trabajo remoto.')
+@section('title', 'Trayectoria — José Alvarado Mazzei')
+@section('description', 'Trayectoria de José Alvarado Mazzei, Full Stack Developer & DevSecOps Engineer: experiencia en Laravel/PHP, infraestructura Linux, cloud y seguridad integrada; habilidades, educación y certificaciones.')
+
+@php
+    // Mantener alineado con el CV (resources/cv/cv.html).
+    $experiencia = [
+        [
+            'cargo' => 'Infraestructura y hosting',
+            'lugar' => 'Independiente · Remoto',
+            'fechas' => '2026 — Presente',
+            'actual' => true,
+            'logros' => [
+                'Hosting administrado para sitios Laravel: <b>2 clientes en producción</b>, cada uno aislado con su propia aplicación y base de datos.',
+                'Servidor reproducible como código: un aprovisionamiento idempotente, validado de punta a punta, levanta un servidor nuevo desde cero y se reaplica sobre producción sin efectos secundarios.',
+                'Nube privada on-premise en Proxmox VE con OPNsense (denegación por defecto), redes segmentadas y malla WireGuard propia; un VPS de borde publica los servicios por un túnel cifrado.',
+                'Plataforma de correo autoalojada (Mailcow) que administro desde noviembre de 2025, migrada a la nube privada con corte planificado y vuelta atrás preparada.',
+                'Respaldos inmutables con restic y réplica a Backblaze B2 bajo bloqueo de objetos; <b>restauración probada</b> desde disco local y desde la nube.',
+                'Monitoreo con Prometheus y Grafana, y un agente propio en Python que revisa la flota, clasifica hallazgos con un modelo de lenguaje y alerta por Telegram.',
+            ],
+        ],
+        [
+            'cargo' => 'Encargado de Área Informática / Tech Lead',
+            'lugar' => 'Energiza SpA · Remoto',
+            'fechas' => 'Ene 2025 — Jul 2026',
+            'actual' => false,
+            'logros' => [
+                'Responsable único de la infraestructura y la continuidad operativa: <b>8 VPS en 3 regiones</b> (~40 vCPU, ~106 GB RAM, ~3.4 TB) y ~1.25 TB en Object Storage.',
+                'Lideré la certificación del sistema Vanadio ante la <b>Dirección del Trabajo</b> (Resolución 38 Exenta): integridad criptográfica, transmisión segura y disponibilidad.',
+                'Análisis de vulnerabilidades con OpenVAS/Greenbone en producción: <b>0 hallazgos Critical/High/Medium/Low</b> en el host principal.',
+                'Operación de las plataformas de la empresa: Vanadio, videoconferencia BigBlueButton y aula virtual Moodle.',
+                'Migración de hosting compartido a VPS: 178 buzones de correo, 2 plataformas Moodle (3.11 → 5.0) y DNS autoritativo propio.',
+                'Hardening del SDLC (HSTS/CSP, secretos fuera del código, RBAC, fail2ban) y respaldos en 3 capas con cifrado GPG AES-256.',
+            ],
+        ],
+        [
+            'cargo' => 'Desarrollador Full Stack',
+            'lugar' => 'Energiza SpA · Remoto',
+            'fechas' => 'Ene 2023 — Ene 2025',
+            'actual' => false,
+            'logros' => [
+                'Aplicaciones empresariales en Laravel para control de asistencia, permisos, delegación de roles y reportería, con dashboards multi-empresa.',
+                'APIs REST para sincronizar dispositivos biométricos con las bases de datos de la empresa.',
+                'Integración de lectores de huella HID DigitalPersona mediante el SDK del fabricante y una API puente en <b>C# .NET 8</b>.',
+            ],
+        ],
+    ];
+
+    $habilidades = [
+        'Backend y APIs' => ['Laravel 10–13', 'PHP 8.2–8.4', 'APIs REST', 'Sanctum', 'Spatie RBAC', 'C# .NET 8', 'Python', 'Node.js'],
+        'Frontend' => ['JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Alpine.js', 'React (Inertia)', 'Blade', 'Vite', 'PWA'],
+        'Bases de datos' => ['MySQL 8 (replicación)', 'PostgreSQL', 'MariaDB', 'Redis', 'SQLite'],
+        'Infraestructura' => ['Ubuntu', 'Debian', 'Docker / Compose', 'Nginx', 'Proxmox VE', 'OPNsense', 'WireGuard', 'systemd'],
+        'Cloud' => ['AWS (VPC, EC2, RDS, WAF, KMS)', 'Terraform', 'Backblaze B2'],
+        'Seguridad' => ['OpenVAS / Greenbone', 'OWASP ZAP', 'Trivy', 'gitleaks', 'SCA', 'Hardening', 'fail2ban', 'GPG / age', 'STRIDE'],
+        'CI/CD' => ['GitHub Actions', 'Git Flow', 'Deploy con Docker'],
+        'Observabilidad' => ['Prometheus', 'Grafana', 'Uptime Kuma', 'Vector', 'Superset'],
+    ];
+
+    $certificaciones = [
+        ['Claude Code in Action', 'Anthropic · 2025'],
+        ['AI Fluency: Framework & Foundations', 'Anthropic · 2025'],
+        ['Infraestructura TI Segura (144 h)', 'INACAP · 2026'],
+        ['Desarrollador Full Stack (144 h)', 'INACAP · 2026'],
+        ['Desarrollo de Aplicaciones Iniciales (162 h)', 'INACAP · 2026'],
+    ];
+@endphp
 
 @section('content')
-<section class="max-w-5xl mx-auto px-6 py-16 md:py-24">
+<section class="max-w-7xl mx-auto px-6 lg:px-8 pt-8 md:pt-12 pb-6">
 
-    {{-- ========================= PERFIL ========================= --}}
-    <header class="mb-20">
-        <div class="flex items-center gap-4 mb-6">
-            <span class="font-mono text-cyan-500/50 text-xs">//</span>
-            <h1 class="text-3xl md:text-5xl font-bold text-white tracking-tight">
-                José <span class="text-cyan-400">Alvarado Mazzei</span>
-            </h1>
-        </div>
-        <p class="font-mono text-[11px] text-slate-500 uppercase tracking-[0.25em] mb-10">
-            Full Stack Developer & DevSecOps Engineer · Temuco, CL · Remote
+    <header class="max-w-3xl">
+        <h1 class="text-3xl md:text-5xl font-bold text-white tracking-tight">Trayectoria</h1>
+        <p class="mt-4 text-base md:text-lg text-slate-300 leading-relaxed">
+            Más de 3 años construyendo y operando aplicaciones en producción. Empecé como desarrollador Full Stack,
+            pasé a ser el responsable de toda la infraestructura de la empresa y hoy opero la mía propia, con la
+            seguridad integrada en cada etapa.
         </p>
-        <p class="max-w-3xl text-lg text-slate-300 leading-relaxed font-light">
-            Desarrollador Full Stack con <span class="text-slate-100 font-normal">3+ años</span> en el
-            ecosistema <span class="text-slate-100 font-normal">Laravel/PHP</span>, en transición hacia
-            <span class="text-slate-100 font-normal">DevSecOps</span>. Combino desarrollo de software con
-            administración de infraestructura Linux en producción y prácticas de seguridad aplicada:
-            CI/CD con SCA y secret scanning, hardening, análisis de vulnerabilidades y arquitectura cloud segura.
-        </p>
-        <p class="max-w-3xl text-base text-slate-400 leading-relaxed mt-5 font-light">
-            Opero mi propia infraestructura de punta a punta (diseño, despliegue, seguridad y operación): un
-            servicio de hosting con clientes en producción y una nube privada on-premise segmentada, con respaldos inmutables. Mantengo
-            proyectos verificables que demuestran la integración de seguridad en todo el SDLC.
-        </p>
-
-        {{-- Acciones rápidas --}}
-        <div class="flex flex-wrap items-center gap-4 mt-10">
-            <a href="{{ route('cv') }}" target="_blank" rel="noopener noreferrer"
-               data-umami-event="cv_download" data-umami-event-origen="sobre-mi"
-               class="group flex items-center gap-3 font-mono text-[12px] tracking-widest text-cyan-400 uppercase px-6 py-3 border border-cyan-500/30 hover:border-cyan-500/60 hover:bg-cyan-500/10 transition-all rounded-sm">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-                Descargar CV
-            </a>
-            <a href="{{ route('contact.index') }}" data-umami-event="contacto_click" data-umami-event-origen="sobre-mi"
-               class="font-mono text-[12px] tracking-widest text-slate-400 uppercase px-6 py-3 border border-white/10 hover:border-white/30 hover:text-slate-200 transition-all rounded-sm">
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+            <x-cv-descarga origen="trayectoria" />
+            <a href="{{ url('/#contacto') }}" data-umami-event="contacto_click" data-umami-event-origen="trayectoria"
+               class="inline-flex items-center px-5 py-2.5 border border-white/15 text-slate-200 font-medium text-sm uppercase tracking-[0.14em] rounded-sm hover:border-white/40 transition-all">
                 Contactar
             </a>
         </div>
     </header>
 
-    {{-- ========================= EXPERIENCIA ========================= --}}
-    <div class="mb-20">
-        <div class="flex items-center gap-3 border-b border-white/5 pb-4 mb-10">
-            <span class="font-mono text-cyan-500/50 text-xs">01</span>
-            <h2 class="text-slate-200 font-semibold text-sm uppercase tracking-widest">Experiencia</h2>
+    <div class="mt-12 grid lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem] gap-10 lg:gap-14 items-start">
+
+        {{-- ==================== Experiencia ==================== --}}
+        <div>
+            <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200 pb-3 mb-8 border-b border-white/10">Experiencia</h2>
+            <ol class="space-y-10">
+                @foreach ($experiencia as $e)
+                    <li class="relative pl-7 border-l border-white/10">
+                        <span class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full {{ $e['actual'] ? 'bg-cyan-400 ring-4 ring-cyan-500/15' : 'bg-slate-600 ring-4 ring-white/5' }}"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                            <h3 class="text-lg md:text-xl font-semibold text-white">{{ $e['cargo'] }}</h3>
+                            <span class="font-mono text-xs text-slate-400 whitespace-nowrap">{{ $e['fechas'] }}</span>
+                        </div>
+                        <p class="mt-0.5 text-sm text-cyan-400/90">{{ $e['lugar'] }}</p>
+                        <ul class="mt-4 space-y-2.5 text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-slate-600 [&_b]:font-medium [&_b]:text-white">
+                            @foreach ($e['logros'] as $logro)
+                                <li>{!! $logro !!}</li>
+                            @endforeach
+                        </ul>
+                    </li>
+                @endforeach
+            </ol>
         </div>
 
-        <div class="space-y-12">
-            {{-- Independiente — Infraestructura y hosting (actual) --}}
-            <div class="relative pl-8 border-l border-white/10">
-                <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-cyan-500 ring-4 ring-cyan-500/10"></span>
-                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
-                    <h3 class="text-lg text-white font-semibold">Infraestructura y hosting</h3>
-                    <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest whitespace-nowrap">2026 — Presente</span>
+        {{-- ==================== Lateral: habilidades, educación, certificaciones ==================== --}}
+        <aside class="space-y-10">
+            <div id="habilidades" class="scroll-mt-24">
+                <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200 pb-3 mb-5 border-b border-white/10">Habilidades</h2>
+                <div class="space-y-4">
+                    @foreach ($habilidades as $grupo => $items)
+                        <div>
+                            <h3 class="text-xs uppercase tracking-[0.14em] text-slate-500 mb-2">{{ $grupo }}</h3>
+                            <div class="flex flex-wrap gap-1.5">
+                                @foreach ($items as $item)
+                                    <span class="text-[13px] px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 text-slate-300">{{ $item }}</span>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
-                <p class="font-mono text-[11px] text-cyan-500/60 uppercase tracking-widest mb-4">Independiente · Remoto</p>
-                <ul class="space-y-2 text-sm text-slate-400 leading-relaxed font-light max-w-3xl">
-                    <li>· Hosting administrado para sitios Laravel de clientes: <span class="text-slate-300">2 clientes en producción</span>, cada uno aislado con su aplicación y base de datos.</li>
-                    <li>· Servidor reproducible como código: aprovisionamiento idempotente validado de punta a punta, desde cero y sobre producción.</li>
-                    <li>· Nube privada on-premise en Proxmox con OPNsense, redes segmentadas y malla WireGuard; la plataforma de correo autoalojada corre ahí, detrás de un VPS de borde.</li>
-                    <li>· Respaldos cifrados en modo solo-agregar con copia inmutable en la nube; <span class="text-slate-300">restauración real probada</span>.</li>
-                </ul>
             </div>
 
-            {{-- Energiza — Tech Lead --}}
-            <div class="relative pl-8 border-l border-white/10">
-                <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-slate-600 ring-4 ring-white/5"></span>
-                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
-                    <h3 class="text-lg text-white font-semibold">Encargado de Área Informática / Tech Lead</h3>
-                    <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest whitespace-nowrap">Ene 2025 — Jul 2026</span>
-                </div>
-                <p class="font-mono text-[11px] text-cyan-500/60 uppercase tracking-widest mb-4">Energiza SpA · Remoto</p>
-                <ul class="space-y-2 text-sm text-slate-400 leading-relaxed font-light max-w-3xl">
-                    <li>· Responsable único de la infraestructura y continuidad operativa: <span class="text-slate-300">8 VPS en 3 regiones</span> (~40 vCPU, ~106 GB RAM, ~3.4 TB).</li>
-                    <li>· Implementé análisis de vulnerabilidades con OpenVAS/Greenbone: <span class="text-slate-300">0 hallazgos Critical/High/Medium/Low</span> en el host principal.</li>
-                    <li>· Hardening del SDLC: security headers (HSTS/CSP), gestión de secretos, hash SHA-256, RBAC, fail2ban, firewall.</li>
-                    <li>· Lideré la certificación del sistema Vanadio ante la Dirección del Trabajo (Resolución 38 Exenta).</li>
-                    <li>· Respaldos en 3 capas con cifrado GPG AES-256; <span class="text-slate-300">60+ días de uptime</span> continuo.</li>
-                </ul>
-            </div>
-
-            {{-- Energiza — Full Stack --}}
-            <div class="relative pl-8 border-l border-white/10">
-                <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-slate-600 ring-4 ring-white/5"></span>
-                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
-                    <h3 class="text-lg text-white font-semibold">Desarrollador Full Stack</h3>
-                    <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest whitespace-nowrap">Ene 2023 — Ene 2025</span>
-                </div>
-                <p class="font-mono text-[11px] text-cyan-500/60 uppercase tracking-widest mb-4">Energiza SpA · Remoto</p>
-                <ul class="space-y-2 text-sm text-slate-400 leading-relaxed font-light max-w-3xl">
-                    <li>· Aplicaciones empresariales en Laravel: control de asistencia, permisos, RBAC y reportería.</li>
-                    <li>· APIs REST para sincronización de dispositivos biométricos; integración de lectores HID DigitalPersona vía SDK en C# .NET.</li>
-                    <li>· Dashboards administrativos multi-empresa y despliegue en infraestructura Linux/cloud.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    {{-- ========================= EDUCACIÓN ========================= --}}
-    <div class="mb-20">
-        <div class="flex items-center gap-3 border-b border-white/5 pb-4 mb-10">
-            <span class="font-mono text-cyan-500/50 text-xs">02</span>
-            <h2 class="text-slate-200 font-semibold text-sm uppercase tracking-widest">Educación</h2>
-        </div>
-        <div class="grid md:grid-cols-2 gap-6">
-            <div class="p-6 bg-slate-900/40 border border-slate-800 rounded-lg">
-                <p class="font-mono text-[10px] text-cyan-500/60 uppercase tracking-widest mb-2">En curso · 2026</p>
-                <h3 class="text-slate-100 font-semibold mb-1">Ingeniería en Ciberseguridad</h3>
-                <p class="text-slate-500 text-sm">INACAP — alumno regular</p>
-            </div>
-            <div class="p-6 bg-slate-900/40 border border-slate-800 rounded-lg">
-                <p class="font-mono text-[10px] text-cyan-500/60 uppercase tracking-widest mb-2">Titulado · Ene 2026</p>
-                <h3 class="text-slate-100 font-semibold mb-1">Técnico de Nivel Superior — Analista Programador</h3>
-                <p class="text-slate-500 text-sm">INACAP — Ranking 4° de 71 · Nota 6.4/7.0</p>
-            </div>
-        </div>
-    </div>
-
-    {{-- ========================= CERTIFICACIONES ========================= --}}
-    <div class="mb-20">
-        <div class="flex items-center gap-3 border-b border-white/5 pb-4 mb-10">
-            <span class="font-mono text-cyan-500/50 text-xs">03</span>
-            <h2 class="text-slate-200 font-semibold text-sm uppercase tracking-widest">Certificaciones</h2>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-x-12 gap-y-4 max-w-4xl">
-            @foreach ([
-                ['Claude Code in Action', 'Anthropic · 2025'],
-                ['AI Fluency: Framework & Foundations', 'Anthropic · 2025'],
-                ['Infraestructura TI Segura (144h)', 'INACAP · 2026'],
-                ['Desarrollador Full Stack (144h)', 'INACAP · 2026'],
-                ['Desarrollo de Aplicaciones Iniciales (162h)', 'INACAP · 2026'],
-                ['EF SET — Inglés Nivel C2', '2022'],
-            ] as [$cert, $issuer])
-                <div class="flex items-start gap-3 py-2 border-b border-white/[0.03]">
-                    <span class="text-cyan-500/40 font-mono text-xs mt-0.5">▹</span>
+            <div>
+                <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200 pb-3 mb-5 border-b border-white/10">Educación</h2>
+                <div class="space-y-4">
                     <div>
-                        <p class="text-slate-200 text-sm font-medium leading-snug">{{ $cert }}</p>
-                        <p class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-0.5">{{ $issuer }}</p>
+                        <h3 class="font-semibold text-white">Ingeniería en Ciberseguridad</h3>
+                        <p class="text-sm text-slate-400">INACAP · en curso</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-white">Técnico de Nivel Superior Analista Programador</h3>
+                        <p class="text-sm text-slate-400">INACAP · titulado en enero de 2026 · ranking 4° de 71, nota 6.4/7.0</p>
                     </div>
                 </div>
-            @endforeach
-        </div>
-    </div>
-
-    {{-- ========================= CTA CONTRATACIÓN ========================= --}}
-    <div class="p-8 md:p-10 bg-cyan-500/[0.02] border border-cyan-500/15 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
-            <div class="flex items-center gap-3 mb-2">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
-                </span>
-                <span class="font-mono text-[11px] text-cyan-400 uppercase tracking-[0.2em]">Disponible para nuevos proyectos</span>
             </div>
-            <p class="text-slate-400 text-sm leading-relaxed max-w-xl">
-                Busco roles remotos en <span class="text-slate-200">Full Stack (Laravel/PHP)</span>,
-                <span class="text-slate-200">DevOps/DevSecOps</span> o <span class="text-slate-200">Backend</span>.
-                Chile, LATAM o contractor internacional.
-            </p>
-        </div>
-        <a href="{{ route('contact.index') }}"
-           class="shrink-0 group flex items-center gap-3 font-mono text-[12px] tracking-widest text-cyan-400 uppercase px-6 py-3 border border-cyan-500/40 hover:bg-cyan-500/10 hover:border-cyan-500 transition-all rounded-sm">
-            Hablemos
-            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
-    </div>
 
+            <div>
+                <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200 pb-3 mb-5 border-b border-white/10">Certificaciones</h2>
+                <ul class="space-y-3">
+                    @foreach ($certificaciones as [$cert, $emisor])
+                        <li>
+                            <p class="text-sm font-medium text-slate-200 leading-snug">{{ $cert }}</p>
+                            <p class="text-xs text-slate-500">{{ $emisor }}</p>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200 pb-3 mb-5 border-b border-white/10">Idiomas</h2>
+                <p class="text-sm text-slate-300">Español nativo</p>
+                <p class="text-sm text-slate-300">Inglés: EF SET C2 (2022, lectura y comprensión auditiva); conversación intermedia</p>
+            </div>
+        </aside>
+    </div>
 </section>
 @endsection

@@ -4,65 +4,19 @@
 <meta charset="utf-8">
 <title>CV - José Alvarado Mazzei</title>
 <!--
-    Fuente del CV que se descarga en /cv. Se edita acá y se regenera el PDF con:
+    Fuente del CV en español (/cv). La versión en inglés es cv-en.html (/cv/en): mantener ambas
+    alineadas. Estilos en cv.css. Se regeneran los dos PDF con:
         bash resources/cv/generar-pdf.sh
     Sitio público: nada de RUT, certificados escaneados ni datos de clientes.
     Mantener alineado con /sobre-mi y /proyectos.
 -->
-<style>
-    @page { size: Letter; margin: 0.62in 0.72in 0.6in; }
-    * { box-sizing: border-box; }
-    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    body {
-        margin: 0;
-        font-family: Lato, Calibri, Carlito, "Segoe UI", sans-serif;
-        font-size: 10pt;
-        line-height: 1.3;
-        color: #1d1d1f;
-    }
-    a { color: inherit; text-decoration: none; }
-
-    .nombre { font-size: 21pt; font-weight: 700; margin: 0; letter-spacing: -0.2pt; }
-    .titular { font-size: 12.2pt; font-weight: 700; color: #2b5a8c; margin: 1pt 0 3pt; }
-    .contacto { font-size: 9pt; color: #555; }
-    .contacto a { color: #2b5a8c; text-decoration: underline; text-underline-offset: 1.5pt; }
-    .contacto .sep { margin: 0 4pt; color: #999; }
-    .contacto span.i { white-space: nowrap; }
-
-    h2 {
-        font-size: 10.6pt; font-weight: 700; color: #2b5a8c; text-transform: uppercase;
-        letter-spacing: 0.2pt; margin: 10pt 0 4.5pt; padding-bottom: 2pt;
-        border-bottom: 1.2pt solid #2b5a8c;
-        break-after: avoid;
-    }
-    p { margin: 0; }
-
-    .habilidades p { margin: 0 0 2.2pt; }
-    .habilidades b { color: #2b5a8c; }
-
-    .bloque { margin: 0 0 6pt; }
-    .cabecera, .rol { break-after: avoid; }
-    .cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
-    .cargo { font-weight: 700; }
-    .lugar { color: #2b5a8c; }
-    .fecha { font-size: 9pt; font-style: italic; color: #666; white-space: nowrap; }
-    .rol { font-size: 9.2pt; font-style: italic; color: #666; margin: 0.5pt 0 1pt; }
-    .repo { font-size: 9pt; font-style: italic; color: #666; }
-
-    ul { margin: 2pt 0 0; padding-left: 13pt; }
-    li { margin: 0 0 1.4pt; padding-left: 1pt; break-inside: avoid; }
-    li::marker { font-size: 8pt; }
-
-    .lista-doble { columns: 2; column-gap: 18pt; }
-    .lista-doble li { font-size: 9.6pt; }
-    .nota { font-size: 9.2pt; color: #555; margin-top: 3pt; }
-</style>
+<link rel="stylesheet" href="cv.css">
 </head>
 <body>
 
 <header>
     <h1 class="nombre">José Alvarado Mazzei</h1>
-    <p class="titular">Full Stack Developer &amp; Infrastructure Engineer</p>
+    <p class="titular">Full Stack Developer &amp; DevSecOps Engineer</p>
     <p class="contacto">
         <span class="i">Temuco, Chile (Remoto)</span><span class="sep">·</span><span class="i">+56 9 4893 7755</span><span class="sep">·</span><span class="i"><a href="mailto:jose@alvaradomazzei.cl">jose@alvaradomazzei.cl</a></span><span class="sep">·</span><span class="i"><a href="https://alvaradomazzei.cl">alvaradomazzei.cl</a></span><span class="sep">·</span><span class="i"><a href="https://github.com/c0hete">github.com/c0hete</a></span><span class="sep">·</span><span class="i"><a href="https://linkedin.com/in/josealvaradomazzeies">linkedin.com/in/josealvaradomazzeies</a></span>
     </p>

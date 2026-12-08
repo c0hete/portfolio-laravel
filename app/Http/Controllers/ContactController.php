@@ -2,70 +2,84 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;
 
 class ContactController extends Controller
 {
-    public function submit(Request $request)
+    private const EXITO = 'Mensaje enviado. Te respondo dentro de 24 a 48 horas.';
+
+    public function submit(Request $request): RedirectResponse
     {
+        // El formulario vive al final del inicio: siempre se vuelve a esa sección.
+        $volver = redirect()->to(route('home').'#contacto');
+
         // CAPA 0: HONEYPOT anti-bot. Campo oculto 'website' que un humano no ve ni
-        // llena. Si viene con contenido, es un bot: devolvemos "exito" sin enviar
-        // nada (no revelamos la trampa) y cortamos aca. Corta el abuso automatizado
-        // que inundaba el buzon y saturaba el correo saliente.
+        // llena. Si viene con contenido, es un bot: devolvemos "éxito" sin enviar
+        // nada (no revelamos la trampa). Corta el abuso automatizado que inundaba
+        // el buzón y saturaba el correo saliente.
         if ($request->filled('website')) {
-            return back()->with('success', 'TRANSMISION_EXITOSA: El mensaje ha sido procesado.');
+            return $volver->with('success', self::EXITO);
         }
 
-        // CAPA 1: VALIDACION
-        $validated = $request->validate([
+        // CAPA 1: VALIDACIÓN
+        $validator = Validator::make($request->all(), [
             'email' => 'required|email:rfc,dns',
             'name' => 'required|string|max:255',
-            'subject' => 'nullable|string|max:255',
             'message' => 'required|string|max:5000',
         ], [
-            'email.email' => 'SISTEMA_ERROR: No se pudo verificar la existencia del dominio de correo.',
+            'name.required' => 'Escribe tu nombre.',
+            'email.required' => 'Escribe tu correo.',
+            'email.email' => 'No pude verificar ese correo. Revisa que la dirección esté bien escrita.',
+            'message.required' => 'Escribe un mensaje.',
+            'message.max' => 'El mensaje es demasiado largo (máximo 5.000 caracteres).',
         ]);
 
-        $subject = $validated['subject'] ?? 'PROTOCOLO_CONTACTO: Consulta desde alvaradomazzei.cl';
+        if ($validator->fails()) {
+            return $volver->withErrors($validator)->withInput();
+        }
 
-        // Identidad real del buzon que el SMTP acepta como remitente.
-        $systemFrom = 'web@alvaradomazzei.cl';
+        $datos = $validator->validated();
+
+        // Todo dato del visitante se escapa antes de ir al HTML del correo
+        // (si no, cualquiera podría inyectar HTML en el buzón).
+        $nombre = e($datos['name']);
+        $correo = e($datos['email']);
+        $mensaje = e($datos['message']);
 
         try {
-            // CAPA 2: NOTIFICACION AL ADMINISTRADOR (unico correo que sale del sistema).
-            // Va SOLO a jose@ (destino fijo, interno). El email del visitante se usa como
-            // Reply-To, NUNCA como destinatario: asi el formulario no puede usarse para
-            // enviar correo a direcciones arbitrarias (vector de relay via webform que
-            // causaba el flood de correo indeliverable).
-            Mail::send([], [], function ($message) use ($validated, $subject, $systemFrom) {
+            // CAPA 2: NOTIFICACIÓN (único correo que sale del sistema). Va SOLO a jose@
+            // (destino fijo). El email del visitante se usa como Reply-To, NUNCA como
+            // destinatario: así el formulario no sirve para enviar correo a direcciones
+            // arbitrarias (vector de relay vía webform).
+            Mail::send([], [], function ($message) use ($datos, $nombre, $correo, $mensaje) {
                 $message->to('jose@alvaradomazzei.cl')
-                    ->from($systemFrom, 'Búnker Portfolio')
-                    ->replyTo($validated['email'], $validated['name'])
-                    ->subject($subject)
+                    ->from('web@alvaradomazzei.cl', 'Portafolio alvaradomazzei.cl')
+                    ->replyTo($datos['email'], $datos['name'])
+                    ->subject('Contacto desde alvaradomazzei.cl')
                     ->html("
-                            <div style='font-family: monospace; color: #333; padding: 20px; background: #f4f4f4;'>
-                                <h2 style='color: #0891b2;'>TRANSMISIÓN_ENTRANTE</h2>
-                                <p><strong>REMITENTE:</strong> {$validated['name']}</p>
-                                <p><strong>EMAIL:</strong> {$validated['email']}</p>
-                                <hr style='border: 1px solid #ddd;'>
-                                <p><strong>MENSAJE:</strong></p>
-                                <div style='white-space: pre-wrap; background: #fff; padding: 15px; border: 1px solid #eee;'>{$validated['message']}</div>
-                            </div>
-                        ");
+                        <div style='font-family: sans-serif; color: #222; padding: 20px; background: #f4f4f4;'>
+                            <h2 style='color: #0891b2; margin-top: 0;'>Nuevo mensaje desde el portafolio</h2>
+                            <p><strong>Nombre:</strong> {$nombre}</p>
+                            <p><strong>Correo:</strong> {$correo}</p>
+                            <hr style='border: 1px solid #ddd;'>
+                            <div style='white-space: pre-wrap; background: #fff; padding: 15px; border: 1px solid #eee;'>{$mensaje}</div>
+                        </div>
+                    ");
             });
 
-            Log::info("Contacto recibido de: {$validated['email']}");
+            Log::info("Contacto recibido de: {$datos['email']}");
 
-            return back()->with('success', 'TRANSMISION_EXITOSA: El mensaje ha sido procesado.');
-
+            return $volver->with('success', self::EXITO);
         } catch (\Exception $e) {
-            // Guardamos el error real en el log para que lo veas por SSH
-            Log::error('Fallo crítico en el nodo de correo: '.$e->getMessage());
+            // El error real queda en el log; al visitante, un mensaje útil.
+            Log::error('Fallo al enviar el correo de contacto: '.$e->getMessage());
 
-            return back()->withErrors([
-                'email' => 'SISTEMA_ERROR: Fallo de conexión con el servidor SMTP (Mailcow).',
+            return $volver->withErrors([
+                'email' => 'No se pudo enviar el mensaje por un problema del servidor de correo. Escríbeme por LinkedIn mientras lo reviso.',
             ])->withInput();
         }
     }

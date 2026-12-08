@@ -4,48 +4,57 @@ use App\Http\Controllers\ContactController;
 use App\Models\Project;
 use App\Services\BannedIps;
 use App\Services\ThreatStats;
-use App\Services\UmamiStats;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - Protocol Portfolio Node
+| Web Routes
 |--------------------------------------------------------------------------
+| El sitio tiene 3 páginas pensadas para un reclutador (rediseño 2026-12-08):
+|   /          resumen: quién soy, métricas de seguridad en vivo, experiencia,
+|              proyectos destacados, habilidades y contacto.
+|   /sobre-mi  trayectoria completa: experiencia, habilidades, educación.
+|   /proyectos índice + detalle de todos los proyectos.
+| Las páginas viejas (/stack, /seguridad, /contacto) redirigen con 301.
 */
 
-// Home: Core Identity (hero limpio; la seguridad vive en su propia página /seguridad)
-Route::get('/', function () {
-    return view('sections.home');
+Route::get('/', function (ThreatStats $threats, BannedIps $banned) {
+    // Proyectos que se destacan en el inicio (slug del título, en este orden).
+    $orden = ['vanadio', 'nube-privada-on-premise', 'hosting-administrado', 'medinet-agt'];
+
+    $proyectos = Project::orderBy('sort_order')->get();
+    $destacados = $proyectos->toBase()
+        ->keyBy(fn ($p) => Str::slug($p->title))
+        ->only($orden)
+        ->sortBy(fn ($p, $slug) => array_search($slug, $orden));
+
+    return view('sections.home', [
+        'threats' => $threats->stats(topLimit: 4),
+        'banned' => $banned->stats(),
+        'destacados' => $destacados,
+        'totalProyectos' => $proyectos->count(),
+    ]);
 })->name('home');
 
-// Sobre mí: perfil profesional, experiencia, educación y certificaciones
+// Trayectoria: experiencia, habilidades, educación y certificaciones
 Route::get('/sobre-mi', function () {
     return view('sections.about');
 })->name('about');
 
-// Seguridad Perimetral: telemetría de defensa en vivo + histórico + procedencia del tráfico
-Route::get('/seguridad', function (ThreatStats $threats, UmamiStats $umami, BannedIps $banned) {
-    return view('sections.security', [
-        'threats' => $threats->stats(),
-        'countries' => $umami->countries(),
-        'banned' => $banned->stats(),
-    ]);
-})->name('security');
+// Páginas absorbidas por el rediseño: se conservan las URLs viejas (enlaces
+// compartidos, buscadores) redirigiendo de forma permanente a su nuevo lugar.
+Route::permanentRedirect('/stack', '/sobre-mi')->name('stack');
+Route::permanentRedirect('/seguridad', '/#seguridad')->name('security');
+Route::permanentRedirect('/contacto', '/#contacto')->name('contact.index');
 
-// Endpoints JSON para el botón "↻ actualizar" de los widgets de /seguridad.
-// Devuelven el dato FRESCO (saltan el cache). Sin credenciales: el contador en
-// vivo sale de la DB propia; los países, de la API de Umami leída server-side.
-//
-// throttle:5,1 = máx 5 req/min por IP → 429 si se supera. Protege contra spam
-// que martillaría la API de Umami (cada hit con fresh hace login+query) o la DB.
+// Endpoints JSON para el botón "actualizar" de las métricas del inicio.
+// Devuelven el dato FRESCO (saltan el cache) desde la DB propia.
+// throttle:5,1 = máx 5 req/min por IP → 429 si se supera.
 Route::middleware('throttle:5,1')->group(function () {
     Route::get('/api/telemetria/ataques', function (ThreatStats $threats) {
-        return response()->json($threats->stats(fresh: true));
+        return response()->json($threats->stats(topLimit: 4, fresh: true));
     })->name('api.ataques');
-
-    Route::get('/api/telemetria/paises', function (UmamiStats $umami) {
-        return response()->json(['countries' => $umami->countries(fresh: true)]);
-    })->name('api.paises');
 
     Route::get('/api/telemetria/baneos', function (BannedIps $banned) {
         return response()->json($banned->stats(fresh: true));
@@ -65,39 +74,29 @@ Route::get('/.well-known/security.txt', function () {
 })->name('security-txt');
 
 // Descarga del CV — servido por Laravel (no URL estática) con rate-limit.
-// Anti-scraping: un crawler que intente bajarlo masivamente recibe 429. El PDF
-// vive fuera de public en storage/app/private, así no es accesible por URL directa.
-Route::get('/cv', function () {
+// /cv = español, /cv/en = inglés. Anti-scraping: un crawler que intente bajarlo
+// masivamente recibe 429.
+Route::get('/cv/{idioma?}', function (string $idioma = 'es') {
     // En resources/ (parte del código, no en storage/ que es de www-data) para
     // que el `git reset` del deploy —que corre como master— pueda escribirlo.
-    $path = resource_path('cv/cv.pdf');
+    $path = resource_path($idioma === 'en' ? 'cv/cv-en.pdf' : 'cv/cv.pdf');
     abort_unless(is_file($path), 404);
 
     return response()->file($path, [
         'Content-Type' => 'application/pdf',
-        'Content-Disposition' => 'inline; filename="CV-Jose-Alvarado-Mazzei.pdf"',
+        'Content-Disposition' => 'inline; filename="CV-Jose-Alvarado-Mazzei-'.strtoupper($idioma).'.pdf"',
         'X-Robots-Tag' => 'noindex, nofollow',
     ]);
-})->middleware('throttle:10,1')->name('cv');
+})->whereIn('idioma', ['es', 'en'])->middleware('throttle:10,1')->name('cv');
 
-// Stack: Infrastructure & Ecosystem (solo el stack técnico; telemetría vive en /seguridad)
-Route::get('/stack', function () {
-    return view('sections.stack');
-})->name('stack');
-
-// Proyectos: Mission Critical Systems
+// Proyectos: índice + detalle
 Route::get('/proyectos', function () {
     $projects = Project::orderBy('sort_order')->orderBy('id')->get();
 
     return view('sections.projects', compact('projects'));
 })->name('projects.index');
 
-// Contacto: Secure Communication Protocol
-Route::get('/contacto', function () {
-    return view('sections.contact');
-})->name('contact.index');
-
-// Acción de Envío (POST)
+// Formulario de contacto (vive al final del inicio, en /#contacto).
 // throttle:3,10 = máx 3 envíos por IP cada 10 min → 429 si se supera. Corta el
 // abuso automatizado del formulario (bots que lo martillaban generando correo basura).
 Route::post('/contacto', [ContactController::class, 'submit'])
@@ -122,10 +121,7 @@ Route::get('/sitemap.xml', function () {
     $urls = [
         ['loc' => url('/'), 'priority' => '1.0', 'changefreq' => 'monthly'],
         ['loc' => url('/sobre-mi'), 'priority' => '0.9', 'changefreq' => 'monthly'],
-        ['loc' => url('/proyectos'), 'priority' => '0.8', 'changefreq' => 'monthly'],
-        ['loc' => url('/seguridad'), 'priority' => '0.8', 'changefreq' => 'weekly'],
-        ['loc' => url('/stack'), 'priority' => '0.7', 'changefreq' => 'yearly'],
-        ['loc' => url('/contacto'), 'priority' => '0.6', 'changefreq' => 'yearly'],
+        ['loc' => url('/proyectos'), 'priority' => '0.9', 'changefreq' => 'monthly'],
     ];
 
     return response()

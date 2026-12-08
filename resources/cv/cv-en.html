@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CV - José Alvarado Mazzei</title>
+<!--
+    English CV source (/cv/en). Spanish version: cv.html (/cv). Keep both aligned.
+    Shared styles in cv.css. Regenerate both PDFs with:
+        bash resources/cv/generar-pdf.sh
+    Public site: no national ID, scanned certificates or client data.
+-->
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+
+<header>
+    <h1 class="nombre">José Alvarado Mazzei</h1>
+    <p class="titular">Full Stack Developer &amp; DevSecOps Engineer</p>
+    <p class="contacto">
+        <span class="i">Temuco, Chile (Remote)</span><span class="sep">·</span><span class="i">+56 9 4893 7755</span><span class="sep">·</span><span class="i"><a href="mailto:jose@alvaradomazzei.cl">jose@alvaradomazzei.cl</a></span><span class="sep">·</span><span class="i"><a href="https://alvaradomazzei.cl">alvaradomazzei.cl</a></span><span class="sep">·</span><span class="i"><a href="https://github.com/c0hete">github.com/c0hete</a></span><span class="sep">·</span><span class="i"><a href="https://linkedin.com/in/josealvaradomazzeies">linkedin.com/in/josealvaradomazzeies</a></span>
+    </p>
+</header>
+
+<h2>Professional summary</h2>
+<p>
+    Full Stack Developer and infrastructure engineer with 3+ years building and running production applications
+    (Laravel/PHP, JavaScript, C#&nbsp;.NET), with a focus on DevSecOps. Currently studying Cybersecurity Engineering at
+    INACAP. I was the sole owner of a company's infrastructure across 8 servers in 3 regions and led the
+    certification of its attendance-tracking platform before Chile's Labor Directorate (Exempt Resolution 38).
+    Today I run my own infrastructure end to end: a hosting service with clients in production and a segmented
+    on-premise private cloud with immutable backups. I build security into the whole lifecycle: CI/CD with
+    dependency and secret scanning, hardening, and vulnerability management.
+</p>
+
+<h2>Technical skills</h2>
+<div class="habilidades">
+    <p><b>Backend &amp; APIs:</b> Laravel 10–13, PHP 8.2–8.4, REST APIs, C# .NET 8 (bridge API for biometric hardware), Python, Node.js</p>
+    <p><b>Frontend:</b> JavaScript, HTML5, CSS3, Tailwind CSS, Alpine.js, React (Inertia), Vite, PWA with offline sync</p>
+    <p><b>Databases:</b> MySQL 8 (geo-distributed primary-replica replication with failover), PostgreSQL, MariaDB, Redis, SQLite</p>
+    <p><b>CI/CD &amp; DevSecOps:</b> GitHub Actions (lint, tests, SCA, secret scanning and deployment), Git with develop/main branching, gitleaks, composer/npm audit, Trivy, OWASP ZAP, OpenVAS/Greenbone</p>
+    <p><b>Infrastructure:</b> Linux (Ubuntu, Debian), Docker and Docker Compose, Nginx, Proxmox VE (KVM), OPNsense, WireGuard, authoritative DNS, email with Mailcow</p>
+    <p><b>Cloud:</b> AWS (VPC, EC2, RDS Multi-AZ, WAF, KMS, Security Groups, Bastion Host) and Terraform</p>
+    <p><b>Security &amp; continuity:</b> Linux hardening, HSTS/CSP, secrets management (Vaultwarden, GitHub Secrets), STRIDE threat modeling, encrypted backups with restic, GPG and age, Backblaze B2 with object lock</p>
+    <p><b>Observability:</b> Prometheus, Grafana, Uptime Kuma, Vector and Superset</p>
+</div>
+
+<h2>Professional experience</h2>
+
+<div class="bloque">
+    <div class="cabecera">
+        <p><span class="cargo">Infrastructure &amp; Hosting</span> <span class="lugar">— Independent — Remote</span></p>
+        <span class="fecha">2026 – Present</span>
+    </div>
+    <ul>
+        <li>Managed hosting service for Laravel sites: 2 clients in production, each isolated with its own application and database.</li>
+        <li>Server as code: an idempotent provisioning process, validated end to end, builds a new server from scratch and can be re-applied to production with no side effects.</li>
+        <li>On-premise private cloud on Proxmox VE with OPNsense (default deny), segmented networks and a self-managed WireGuard mesh; an edge VPS publishes services through an encrypted tunnel.</li>
+        <li>Self-hosted email platform (Mailcow) that I have run since November 2025: migrated from a VPS to the private cloud with a planned cutover and a prepared rollback; SPF, DKIM, DMARC and 2FA.</li>
+        <li>Immutable backups: append-only restic repositories replicated to Backblaze B2 under object lock; restores tested from local disk and from the cloud.</li>
+        <li>Monitoring with Prometheus and Grafana over the mesh, plus a custom Python agent (supervisor-agent) that checks the fleet, triages findings with a language model and alerts via Telegram.</li>
+    </ul>
+</div>
+
+<div class="bloque">
+    <div class="cabecera">
+        <p><span class="cargo">Head of IT / Tech Lead</span> <span class="lugar">— Energiza SpA — Remote</span></p>
+        <span class="fecha">January 2025 – July 2026</span>
+    </div>
+    <ul>
+        <li>Sole owner of the company's technology infrastructure and business continuity after the team was downsized: 8 VPS across 3 regions (~40 vCPU, ~106 GB RAM, ~3.4 TB) plus ~1.25 TB of S3 object storage.</li>
+        <li>Led the certification request and technical documentation for the Vanadio system before Chile's Labor Directorate (Exempt Resolution 38): enrollment and identification, cryptographic integrity of clock-ins, secure transmission, availability and general security.</li>
+        <li>Vulnerability scanning with OpenVAS/Greenbone in production, with finding management and justified false positives: 0 Critical/High/Medium/Low vulnerabilities on Vanadio's main host.</li>
+        <li>Ran the company's platforms: Vanadio, BigBlueButton video conferencing and the Moodle virtual campus.</li>
+        <li>Migration from shared hosting to VPS: 178 mailboxes, 2 Moodle platforms (upgraded 3.11 → 5.0) and self-hosted authoritative DNS.</li>
+        <li>SDLC hardening (HSTS/CSP, secrets in environment variables, RBAC, fail2ban), 3-tier backups encrypted with GPG AES-256 and an in-house telemetry pipeline (Nginx → Vector → Postgres → Superset).</li>
+    </ul>
+</div>
+
+<div class="bloque">
+    <div class="cabecera">
+        <p><span class="cargo">Full Stack Developer</span> <span class="lugar">— Energiza SpA — Remote</span></p>
+        <span class="fecha">January 2023 – January 2025</span>
+    </div>
+    <ul>
+        <li>Business applications in Laravel for attendance tracking, leave, role delegation and labor reporting, with multi-company dashboards.</li>
+        <li>REST APIs to sync biometric devices with the company's databases.</li>
+        <li>Integration of HID DigitalPersona fingerprint readers through the vendor SDK and a C# .NET 8 bridge API.</li>
+        <li>Deployments on Linux and cloud infrastructure, working with Git in a distributed team.</li>
+    </ul>
+</div>
+
+<h2>Projects</h2>
+
+<div class="bloque">
+    <p class="cargo">Vanadio — Biometric attendance-tracking SaaS platform</p>
+    <p class="rol">Professional project · architecture design, full stack development and infrastructure</p>
+    <ul>
+        <li>Multi-tenant platform serving several companies, compliant with Exempt Resolution 38 of Chile's Labor Directorate.</li>
+        <li>Geographic high availability: MySQL primary-replica replication between the US and Europe over WireGuard, with automated failover via GitHub Actions and the Cloudflare API.</li>
+        <li>Record integrity with SHA-256 hashing, role-based access control, encrypted off-site backups (Backblaze B2 + GPG) and a PWA with offline sync for mobile clock-in.</li>
+    </ul>
+</div>
+
+<div class="bloque">
+    <p class="cargo">MediNet AGT — Secure development and AWS deployment</p>
+    <p class="rol">Academic · INACAP 2026 · led a team of 4</p>
+    <ul>
+        <li>Appointment-scheduling module for a healthcare system, deployed with Terraform: WAF, load balancer with TLS 1.3, two servers in separate availability zones with no public IP, and a private, encrypted Multi-AZ PostgreSQL database.</li>
+        <li>Pipeline with infrastructure scanning (Trivy) and application scanning (OWASP ZAP); a failover and a controlled attack were tested live, along with STRIDE analysis and Chilean healthcare regulations.</li>
+    </ul>
+</div>
+
+<div class="bloque">
+    <div class="cabecera">
+        <p class="cargo">Crono — Attendance SaaS with secure CI/CD</p>
+        <a class="repo" href="https://github.com/c0hete/CronoApp">github.com/c0hete/CronoApp</a>
+    </div>
+    <ul>
+        <li>SaaS for small businesses (Laravel 13 + PWA + Docker) with a 4-job GitHub Actions pipeline: quality (Pint + 69 PHPUnit tests), SCA (composer and pnpm audit), secrets (gitleaks over the full history) and automated deployment.</li>
+        <li>Found and fixed 3 real Symfony CVEs on the first run without breaking the tests; SECURITY.md with a remediation policy.</li>
+    </ul>
+</div>
+
+<div class="bloque">
+    <div class="cabecera">
+        <p class="cargo">Olympo — Secure on-premise / AWS architecture</p>
+        <a class="repo" href="https://github.com/c0hete/proyecto-olympo">github.com/c0hete/proyecto-olympo</a>
+    </div>
+    <ul>
+        <li>Local server connected to a private AWS database using the bastion host pattern: dedicated VPC, RDS in a private subnet with no internet route, chained security groups, KMS and an SSH tunnel; CI with ruff and gitleaks.</li>
+    </ul>
+</div>
+
+<p class="nota">
+    <b>Other:</b> SoulForge (preservation and study project built on AzerothCore: C++ modules and a Rust/Tauri
+    launcher with signed updates) and Transcriptor (local speech-to-text with Whisper on GPU, open source). Details
+    at <a href="https://alvaradomazzei.cl/proyectos">alvaradomazzei.cl/proyectos</a>.
+</p>
+
+<h2>Education</h2>
+<p><b>Cybersecurity Engineering</b> — INACAP (in progress)</p>
+<p><b>Higher-Level Technician in Software Development (Analista Programador)</b> — INACAP (graduated January 2026). Graduated 4th of 71, GPA 6.4/7.0.</p>
+
+<h2>Certifications</h2>
+<ul class="lista-doble">
+    <li>Claude Code in Action — Anthropic (2025)</li>
+    <li>AI Fluency: Framework &amp; Foundations — Anthropic (2025)</li>
+    <li>Secure IT Infrastructure — INACAP (144 h)</li>
+    <li>Full Stack Developer — INACAP (144 h)</li>
+    <li>Introductory Application Development — INACAP (162 h)</li>
+</ul>
+
+<h2>Languages</h2>
+<p>Spanish — native<span style="margin: 0 6pt; color: #999;">·</span>English — EF SET C2 (2022, reading and listening); intermediate speaking</p>
+
+</body>
+</html>
