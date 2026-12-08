@@ -21,6 +21,11 @@ class Project extends Model
         'stack',
         'url',
         'logo',
+        'section',
+        'status_label',
+        'is_active',
+        'sort_order',
+        'codename',
     ];
 
     /**
@@ -29,5 +34,7 @@ class Project extends Model
      */
     protected $casts = [
         'stack' => 'array',
+        'is_active' => 'boolean',
+        'sort_order' => 'integer',
     ];
 }

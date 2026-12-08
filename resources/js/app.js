@@ -5,3 +5,5 @@ import './contact-terminal';
 import './telemetria';
 // Ensamblado de emails ofuscados (anti-cosecha)
 import './email-obfuscate';
+// Indice + detalle de /proyectos (escritorio)
+import './proyectos';

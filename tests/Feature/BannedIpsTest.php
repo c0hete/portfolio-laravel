@@ -14,6 +14,9 @@ class BannedIpsTest extends TestCase
 
     public function test_el_comando_registra_baneos(): void
     {
+        // Datos con fecha fija: se congela el reloj para que la retencion de 90 dias no los purgue.
+        $this->travelTo('2026-06-01 12:00:00');
+
         $json = json_encode([
             ['ip_masked' => '78.83.x.x', 'ip_hash' => 'hash-bg-1', 'country' => 'BG', 'jail' => 'sshd', 'banned_at' => '2026-05-31 18:00:00'],
             ['ip_masked' => '45.12.x.x', 'ip_hash' => 'hash-cn-1', 'country' => 'CN', 'jail' => 'sshd', 'banned_at' => '2026-05-31 18:05:00'],
@@ -27,6 +30,9 @@ class BannedIpsTest extends TestCase
 
     public function test_baneo_reincidente_setea_hits_real_no_duplica_ni_infla(): void
     {
+        // Datos con fecha fija: se congela el reloj para que la retencion de 90 dias no los purgue.
+        $this->travelTo('2026-06-01 12:00:00');
+
         // 'bans' = count real de fail2ban. El cron es idempotente: setea, no suma.
         // Dos corridas con el mismo count NO inflan el número (era el bug del x5).
         $row = fn ($bans, $at) => json_encode([['ip_masked' => '78.83.x.x', 'ip_hash' => 'hash-bg-1', 'country' => 'BG', 'bans' => $bans, 'banned_at' => $at]]);

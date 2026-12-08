@@ -27,3 +27,21 @@
 .group:hover .animate-neon-pulse {
     animation: none !important;
 }
+/* Barras de desplazamiento acordes al tema oscuro.
+   Estandar (Firefox y Chromium 121+); Safari usa el bloque -webkit de abajo. */
+html {
+    scrollbar-color: rgb(34 211 238 / 0.25) #030712;
+}
+.barra-fina {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(34 211 238 / 0.18) transparent;
+}
+.barra-fina:hover {
+    scrollbar-color: rgb(34 211 238 / 0.45) transparent;
+}
+@supports not (scrollbar-color: auto) {
+    .barra-fina::-webkit-scrollbar { width: 6px; }
+    .barra-fina::-webkit-scrollbar-track { background: transparent; }
+    .barra-fina::-webkit-scrollbar-thumb { background: rgb(34 211 238 / 0.18); border-radius: 3px; }
+    .barra-fina:hover::-webkit-scrollbar-thumb { background: rgb(34 211 238 / 0.45); }
+}

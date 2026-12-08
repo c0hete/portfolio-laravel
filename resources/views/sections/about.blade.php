@@ -25,9 +25,9 @@
             CI/CD con SCA y secret scanning, hardening, análisis de vulnerabilidades y arquitectura cloud segura.
         </p>
         <p class="max-w-3xl text-base text-slate-400 leading-relaxed mt-5 font-light">
-            Soy responsable único del ciclo completo de la infraestructura de mi empresa actual (diseño, despliegue,
-            seguridad y operación) y mantengo proyectos públicos verificables que demuestran la integración de
-            seguridad en todo el SDLC.
+            Opero mi propia infraestructura de punta a punta (diseño, despliegue, seguridad y operación): un
+            servicio de hosting con clientes en producción y una nube privada on-premise segmentada, con respaldos inmutables. Mantengo
+            proyectos verificables que demuestran la integración de seguridad en todo el SDLC.
         </p>
 
         {{-- Acciones rápidas --}}
@@ -53,12 +53,28 @@
         </div>
 
         <div class="space-y-12">
-            {{-- Energiza — Tech Lead --}}
+            {{-- Independiente — Infraestructura y hosting (actual) --}}
             <div class="relative pl-8 border-l border-white/10">
                 <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-cyan-500 ring-4 ring-cyan-500/10"></span>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+                    <h3 class="text-lg text-white font-semibold">Infraestructura y hosting</h3>
+                    <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest whitespace-nowrap">2026 — Presente</span>
+                </div>
+                <p class="font-mono text-[11px] text-cyan-500/60 uppercase tracking-widest mb-4">Independiente · Remoto</p>
+                <ul class="space-y-2 text-sm text-slate-400 leading-relaxed font-light max-w-3xl">
+                    <li>· Hosting administrado para sitios Laravel de clientes: <span class="text-slate-300">2 clientes en producción</span>, cada uno aislado con su aplicación y base de datos.</li>
+                    <li>· Servidor reproducible como código: aprovisionamiento idempotente validado de punta a punta, desde cero y sobre producción.</li>
+                    <li>· Nube privada on-premise en Proxmox con OPNsense, redes segmentadas y malla WireGuard; la plataforma de correo autoalojada corre ahí, detrás de un VPS de borde.</li>
+                    <li>· Respaldos cifrados en modo solo-agregar con copia inmutable en la nube; <span class="text-slate-300">restauración real probada</span>.</li>
+                </ul>
+            </div>
+
+            {{-- Energiza — Tech Lead --}}
+            <div class="relative pl-8 border-l border-white/10">
+                <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-slate-600 ring-4 ring-white/5"></span>
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
                     <h3 class="text-lg text-white font-semibold">Encargado de Área Informática / Tech Lead</h3>
-                    <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest whitespace-nowrap">Ene 2025 — Presente</span>
+                    <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest whitespace-nowrap">Ene 2025 — Jul 2026</span>
                 </div>
                 <p class="font-mono text-[11px] text-cyan-500/60 uppercase tracking-widest mb-4">Energiza SpA · Remoto</p>
                 <ul class="space-y-2 text-sm text-slate-400 leading-relaxed font-light max-w-3xl">

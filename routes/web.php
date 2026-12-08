@@ -87,7 +87,7 @@ Route::get('/stack', function () {
 
 // Proyectos: Mission Critical Systems
 Route::get('/proyectos', function () {
-    $projects = Project::all();
+    $projects = Project::orderBy('sort_order')->orderBy('id')->get();
 
     return view('sections.projects', compact('projects'));
 })->name('projects.index');
