@@ -62,6 +62,8 @@ class ProjectsPageTest extends TestCase
             ->assertSee('id="proyecto-nube-privada-on-premise"', false)
             ->assertSee('id="m-medinet-agt"', false)
             ->assertSee('cloud::proxmox')
+            ->assertSee('ai::bridge')
+            ->assertSee('href="https://github.com/c0hete/bridge"', false)
             ->assertDontSee('stable_release');
     }
 

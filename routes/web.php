@@ -21,7 +21,7 @@ use Illuminate\Support\Str;
 
 Route::get('/', function (ThreatStats $threats, BannedIps $banned) {
     // Proyectos que se destacan en el inicio (slug del título, en este orden).
-    $orden = ['vanadio', 'nube-privada-on-premise', 'hosting-administrado', 'medinet-agt'];
+    $orden = ['vanadio', 'nube-privada-on-premise', 'hosting-administrado', 'bridge'];
 
     $proyectos = Project::orderBy('sort_order')->get();
     $destacados = $proyectos->toBase()

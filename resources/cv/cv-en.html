@@ -29,7 +29,8 @@
     certification of its attendance-tracking platform before Chile's Labor Directorate (Exempt Resolution 38).
     Today I run my own infrastructure end to end: a hosting service with clients in production and a segmented
     on-premise private cloud with immutable backups. I build security into the whole lifecycle: CI/CD with
-    dependency and secret scanning, hardening, and vulnerability management.
+    dependency and secret scanning, hardening, and vulnerability management. I design and run AI agent development
+    workflows (Claude Code, Codex) under security controls: least privilege, isolated workspaces and human approval.
 </p>
 
 <h2>Technical skills</h2>
@@ -38,6 +39,7 @@
     <p><b>Frontend:</b> JavaScript, HTML5, CSS3, Tailwind CSS, Alpine.js, React (Inertia), Vite, PWA with offline sync</p>
     <p><b>Databases:</b> MySQL 8 (geo-distributed primary-replica replication with failover), PostgreSQL, MariaDB, Redis, SQLite</p>
     <p><b>CI/CD &amp; DevSecOps:</b> GitHub Actions (lint, tests, SCA, secret scanning and deployment), Git with develop/main branching, gitleaks, composer/npm audit, Trivy, OWASP ZAP, OpenVAS/Greenbone</p>
+    <p><b>Applied AI:</b> Claude Code, Codex and LLM APIs (MiniMax); Git-based multi-agent orchestration; least-privilege agents with human approval gates; LLM-based triage of findings; faster-whisper (GPU speech-to-text)</p>
     <p><b>Infrastructure:</b> Linux (Ubuntu, Debian), Docker and Docker Compose, Nginx, Proxmox VE (KVM), OPNsense, WireGuard, authoritative DNS, email with Mailcow</p>
     <p><b>Cloud:</b> AWS (VPC, EC2, RDS Multi-AZ, WAF, KMS, Security Groups, Bastion Host) and Terraform</p>
     <p><b>Security &amp; continuity:</b> Linux hardening, HSTS/CSP, secrets management (Vaultwarden, GitHub Secrets), STRIDE threat modeling, encrypted backups with restic, GPG and age, Backblaze B2 with object lock</p>
@@ -102,6 +104,17 @@
 </div>
 
 <div class="bloque">
+    <div class="cabecera">
+        <p class="cargo">Bridge — AI agent orchestration</p>
+        <a class="repo" href="https://github.com/c0hete/bridge">github.com/c0hete/bridge</a>
+    </div>
+    <ul>
+        <li>System to coordinate several AI agents (Claude, Codex, MiniMax) working in parallel on the same project: an orchestrator assigns the work and each agent reports only to it, through append-only Git mailboxes that trace every request, decision and delivery. Ran for 3 months on SoulForge with concurrent sessions across several workstreams.</li>
+        <li>Security by design: least privilege per agent (only the holder of that repository's token can write the consolidated state), delegated work applied in isolated workspaces with no commit or push, and HMAC-verified webhooks. Published as a generic template.</li>
+    </ul>
+</div>
+
+<div class="bloque">
     <p class="cargo">MediNet AGT — Secure development and AWS deployment</p>
     <p class="rol">Academic · INACAP 2026 · led a team of 4</p>
     <ul>
@@ -121,15 +134,6 @@
     </ul>
 </div>
 
-<div class="bloque">
-    <div class="cabecera">
-        <p class="cargo">Olympo — Secure on-premise / AWS architecture</p>
-        <a class="repo" href="https://github.com/c0hete/proyecto-olympo">github.com/c0hete/proyecto-olympo</a>
-    </div>
-    <ul>
-        <li>Local server connected to a private AWS database using the bastion host pattern: dedicated VPC, RDS in a private subnet with no internet route, chained security groups, KMS and an SSH tunnel; CI with ruff and gitleaks.</li>
-    </ul>
-</div>
 
 <p class="nota">
     <b>Other:</b> SoulForge (preservation and study project built on AzerothCore: C++ modules and a Rust/Tauri

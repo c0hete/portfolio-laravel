@@ -17,6 +17,7 @@
         'Frontend' => ['JavaScript', 'Tailwind CSS', 'Alpine.js', 'React', 'Vite', 'PWA'],
         'Infraestructura y cloud' => ['Linux', 'Docker', 'Nginx', 'Proxmox VE', 'WireGuard', 'AWS', 'Terraform'],
         'Seguridad y CI/CD' => ['GitHub Actions', 'gitleaks', 'SCA', 'OWASP ZAP', 'Trivy', 'OpenVAS', 'Hardening'],
+        'IA aplicada' => ['Claude Code', 'Codex', 'Orquestación de agentes', 'APIs de LLM', 'Whisper'],
     ];
 @endphp
 
@@ -46,7 +47,8 @@
                 Más de 3 años desarrollando y operando aplicaciones en producción con
                 <span class="text-white">Laravel/PHP</span>. Integro la seguridad en todo el ciclo, del código al
                 despliegue, y hoy opero mi propia infraestructura: hosting con clientes en producción y una nube privada
-                on-premise con respaldos inmutables.
+                on-premise con respaldos inmutables. También diseño flujos de desarrollo con agentes de IA, con permisos
+                mínimos y aprobación humana.
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -183,7 +185,7 @@
         <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200">Habilidades principales</h2>
         <a href="{{ url('/sobre-mi') }}#habilidades" class="text-sm text-cyan-400 hover:text-cyan-300 transition-colors">Detalle →</a>
     </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
         @foreach ($habilidades as $grupo => $items)
             <div>
                 <h3 class="text-sm font-medium text-slate-300 mb-3">{{ $grupo }}</h3>

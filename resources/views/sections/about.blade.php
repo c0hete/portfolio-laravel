@@ -55,6 +55,7 @@
         'Cloud' => ['AWS (VPC, EC2, RDS, WAF, KMS)', 'Terraform', 'Backblaze B2'],
         'Seguridad' => ['OpenVAS / Greenbone', 'OWASP ZAP', 'Trivy', 'gitleaks', 'SCA', 'Hardening', 'fail2ban', 'GPG / age', 'STRIDE'],
         'CI/CD' => ['GitHub Actions', 'Git Flow', 'Deploy con Docker'],
+        'IA aplicada' => ['Claude Code', 'Codex', 'APIs de LLM (MiniMax)', 'Orquestación multi-agente', 'Agentes con permisos mínimos', 'Clasificación con LLM', 'faster-whisper'],
         'Observabilidad' => ['Prometheus', 'Grafana', 'Uptime Kuma', 'Vector', 'Superset'],
     ];
 

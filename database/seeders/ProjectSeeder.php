@@ -161,6 +161,19 @@ class ProjectSeeder extends Seeder
             // ===================== Software & estudio =====================
             [
                 'section' => 'software',
+                'title' => 'Bridge',
+                'category' => 'ORQUESTACIÓN DE AGENTES DE IA',
+                'role' => 'Arquitecto & Developer',
+                'description' => 'Sistema para coordinar varios agentes de IA (Claude, Codex y MiniMax) que trabajan en paralelo sobre un mismo proyecto. Un orquestador reparte el trabajo y cada agente le responde solo a él, a través de buzones en Git de solo agregar que dejan trazado cada pedido, decisión y entrega. La seguridad está en el diseño: cada agente tiene el permiso mínimo (el estado consolidado solo lo puede escribir quien tiene el token de ese repositorio), el trabajo delegado se aplica en espacios aislados sin commit ni push y los webhooks verifican la firma HMAC. Lo operé durante tres meses en SoulForge, con sesiones simultáneas en varios frentes, y lo generalicé como plantilla pública, que después reutilicé para organizar material académico.',
+                'stack' => ['Git', 'Claude Code', 'Codex', 'MiniMax API', 'Node.js', 'Python', 'Docker'],
+                'url' => 'https://github.com/c0hete/bridge',
+                'logo' => null,
+                'codename' => 'ai::bridge',
+                'status_label' => 'plantilla pública',
+                'is_active' => true,
+            ],
+            [
+                'section' => 'software',
                 'title' => 'SoulForge',
                 'category' => 'PRESERVACIÓN & ESTUDIO',
                 'role' => 'Arquitecto & Developer',

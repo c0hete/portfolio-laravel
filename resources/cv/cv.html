@@ -30,7 +30,8 @@
     certificación de su plataforma de control de asistencia ante la Dirección del Trabajo (Resolución 38 Exenta).
     Hoy opero mi propia infraestructura de punta a punta: un servicio de hosting con clientes en producción y una nube
     privada on-premise segmentada, con respaldos inmutables. Integro la seguridad en todo el ciclo: CI/CD con análisis
-    de dependencias y de secretos, hardening y gestión de vulnerabilidades.
+    de dependencias y de secretos, hardening y gestión de vulnerabilidades. Diseño y opero flujos de desarrollo con
+    agentes de IA (Claude Code, Codex) bajo controles de seguridad: permisos mínimos, espacios aislados y aprobación humana.
 </p>
 
 <h2>Habilidades técnicas</h2>
@@ -39,6 +40,7 @@
     <p><b>Frontend:</b> JavaScript, HTML5, CSS3, Tailwind CSS, Alpine.js, React (Inertia), Vite, PWA con sincronización offline</p>
     <p><b>Bases de datos:</b> MySQL 8 (replicación Master-Slave geográfica con failover), PostgreSQL, MariaDB, Redis, SQLite</p>
     <p><b>CI/CD y DevSecOps:</b> GitHub Actions (lint, tests, SCA, secret scanning y deploy), Git con ramas develop/main, gitleaks, composer/npm audit, Trivy, OWASP ZAP, OpenVAS/Greenbone</p>
+    <p><b>IA aplicada:</b> Claude Code, Codex y APIs de modelos de lenguaje (MiniMax); orquestación multi-agente sobre Git; agentes con permisos mínimos y aprobación humana; clasificación de hallazgos con LLM; faster-whisper (voz a texto en GPU)</p>
     <p><b>Infraestructura:</b> Linux (Ubuntu, Debian), Docker y Docker Compose, Nginx, Proxmox VE (KVM), OPNsense, WireGuard, DNS autoritativo, correo con Mailcow</p>
     <p><b>Cloud:</b> AWS (VPC, EC2, RDS Multi-AZ, WAF, KMS, Security Groups, Bastion Host) y Terraform</p>
     <p><b>Seguridad y continuidad:</b> hardening Linux, HSTS/CSP, gestión de secretos (Vaultwarden, GitHub Secrets), análisis STRIDE, respaldos cifrados con restic, GPG y age, Backblaze B2 con bloqueo de objetos</p>
@@ -103,6 +105,17 @@
 </div>
 
 <div class="bloque">
+    <div class="cabecera">
+        <p class="cargo">Bridge — Orquestación de agentes de IA</p>
+        <a class="repo" href="https://github.com/c0hete/bridge">github.com/c0hete/bridge</a>
+    </div>
+    <ul>
+        <li>Sistema para coordinar varios agentes de IA (Claude, Codex, MiniMax) en paralelo sobre un mismo proyecto: un orquestador reparte el trabajo y cada agente le responde solo a él, mediante buzones en Git de solo agregar que dejan trazado cada pedido, decisión y entrega. Operado 3 meses en SoulForge con sesiones simultáneas en varios frentes.</li>
+        <li>Seguridad por diseño: permiso mínimo por agente (el estado consolidado solo lo escribe quien tiene el token de ese repositorio), trabajo delegado aplicado en espacios aislados sin commit ni push y webhooks con verificación HMAC. Publicado como plantilla genérica.</li>
+    </ul>
+</div>
+
+<div class="bloque">
     <p class="cargo">MediNet AGT — Desarrollo seguro y despliegue en AWS</p>
     <p class="rol">Académico · INACAP 2026 · líder de un equipo de 4 personas</p>
     <ul>
@@ -122,15 +135,6 @@
     </ul>
 </div>
 
-<div class="bloque">
-    <div class="cabecera">
-        <p class="cargo">Olympo — Arquitectura segura on-premise / AWS</p>
-        <a class="repo" href="https://github.com/c0hete/proyecto-olympo">github.com/c0hete/proyecto-olympo</a>
-    </div>
-    <ul>
-        <li>Servidor local conectado a una base privada en AWS con patrón Bastion Host: VPC dedicada, RDS en subred privada sin ruta a internet, Security Groups encadenados, KMS y túnel SSH; CI con ruff y gitleaks.</li>
-    </ul>
-</div>
 
 <p class="nota">
     <b>Otros:</b> SoulForge (preservación y estudio sobre AzerothCore: módulos en C++ y launcher en Rust/Tauri con
