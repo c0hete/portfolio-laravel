@@ -11,9 +11,8 @@ use Illuminate\Support\Facades\Log;
  * Lee la telemetría de sondeos maliciosos detectados EN VIVO en este nodo
  * (tabla threat_probes, alimentada por BlockedProbeLogger).
  *
- * Análogo a UmamiStats: lectura cacheada (default 60s — el dato cambia más
- * rápido que los países) y degradación segura a vacío si la DB falla, para que
- * el widget nunca rompa la página.
+ * Lectura cacheada (default 60s) y degradación segura a vacío si la DB falla,
+ * para que el widget nunca rompa la página.
  */
 class ThreatStats
 {
