@@ -8,7 +8,7 @@
 
     $experiencia = [
         ['2026 — Presente', 'Infraestructura y hosting', 'Independiente', 'Hosting administrado con 2 clientes en producción, sobre una nube privada on-premise con respaldos inmutables.'],
-        ['Ene 2025 — Jul 2026', 'Encargado de Área Informática', 'Energiza SpA y Sustantiva SpA', 'Responsable único de 8 servidores en 3 regiones. Lideré la certificación de Vanadio ante la Dirección del Trabajo.'],
+        ['Ene 2025 — Jul 2026', 'Encargado de Área Informática', 'Energiza SpA', 'Responsable único de 8 servidores en 3 regiones. Lideré la certificación de Vanadio ante la Dirección del Trabajo.'],
         ['Ene 2023 — Ene 2025', 'Desarrollador Full Stack', 'Energiza SpA', 'Aplicaciones Laravel de control de asistencia, APIs REST e integración biométrica en C# .NET.'],
     ];
 

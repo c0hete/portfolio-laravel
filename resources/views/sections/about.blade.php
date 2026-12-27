@@ -22,7 +22,7 @@
         ],
         [
             'cargo' => 'Encargado de Área Informática',
-            'lugar' => 'Energiza SpA y Sustantiva SpA · Remoto',
+            'lugar' => 'Energiza SpA · Remoto',
             'fechas' => 'Ene 2025 — Jul 2026',
             'actual' => false,
             'logros' => [
