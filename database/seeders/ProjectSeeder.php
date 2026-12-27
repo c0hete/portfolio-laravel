@@ -146,10 +146,23 @@ class ProjectSeeder extends Seeder
             ],
             [
                 'section' => 'infraestructura',
+                'title' => 'LLM local on-premise',
+                'category' => 'IA LOCAL & SEGURIDAD',
+                'role' => 'Arquitecto & DevSecOps',
+                'description' => 'Servicio de inferencia local: un modelo de lenguaje (gemma-4) corre con llama.cpp compilado para CUDA en una GPU dedicada, dentro de un contenedor sin privilegios de la nube privada. El contenedor no tiene salida a internet y los datos se procesan solo en el host. Modelo elegido con una evaluación de cinco candidatos (clasificación, resistencia a inyección de prompts y resúmenes). Lo usan el panel de correo (resúmenes y clasificación) y un arnés de IA propio, cada aplicación con su propia clave de API; el servicio corre aislado por systemd y corregí los permisos del driver, que dejaba los dispositivos de la GPU abiertos a cualquier proceso del servidor.',
+                'stack' => ['llama.cpp', 'CUDA', 'gemma-4', 'Proxmox LXC', 'systemd'],
+                'url' => null,
+                'logo' => null,
+                'codename' => 'ai::llama',
+                'status_label' => 'en operación',
+                'is_active' => true,
+            ],
+            [
+                'section' => 'infraestructura',
                 'title' => 'Hosting administrado',
                 'category' => 'INFRAESTRUCTURA COMO CÓDIGO',
                 'role' => 'DevOps & Operación',
-                'description' => 'Servicio propio de hosting para sitios Laravel de clientes sobre un VPS endurecido: SSH solo con llave, firewall, fail2ban, Docker y Nginx Proxy Manager con certificados automáticos. El servidor es reproducible como código: un aprovisionamiento idempotente, validado de punta a punta, levanta un servidor nuevo desde cero y se reaplica sobre producción sin efectos secundarios. Cada cliente corre aislado con su propia aplicación y base de datos. Hoy atiende a dos clientes en producción.',
+                'description' => 'Servicio propio de hosting para sitios Laravel de clientes sobre un VPS endurecido: SSH solo con llave, firewall, fail2ban, Docker y Nginx Proxy Manager con certificados automáticos. El aprovisionamiento del servidor es idempotente y está escrito como código: levanta un servidor nuevo desde cero y se puede reaplicar sobre producción sin efectos secundarios. Cada cliente corre aislado con su propia aplicación y base de datos. Hoy atiende a dos clientes en producción.',
                 'stack' => ['Bash', 'Docker', 'Nginx Proxy Manager', 'Laravel', 'MySQL'],
                 'url' => null,
                 'logo' => null,
@@ -199,9 +212,10 @@ class ProjectSeeder extends Seeder
                 'is_active' => true,
             ],
 
-            // ===================== Académico =====================
+            // MediNet: proyecto de la carrera, presentado en "Software & estudio" (no como "Académico").
+            // El contexto real (ramo Desarrollo Seguro de INACAP) queda en la descripcion: nunca como cliente.
             [
-                'section' => 'academico',
+                'section' => 'software',
                 'title' => 'MediNet AGT',
                 'category' => 'DESARROLLO SEGURO & CLOUD',
                 'role' => 'Líder de equipo & DevSecOps',
@@ -210,7 +224,7 @@ class ProjectSeeder extends Seeder
                 'url' => null,
                 'logo' => null,
                 'codename' => 'inacap::agt',
-                'status_label' => 'INACAP · 2026 · equipo',
+                'status_label' => '2026 · equipo de 4',
                 'is_active' => false,
             ],
         ];

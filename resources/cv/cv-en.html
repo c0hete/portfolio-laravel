@@ -27,10 +27,10 @@
     (Laravel/PHP, JavaScript, C#&nbsp;.NET), with a focus on DevSecOps. Currently studying Cybersecurity Engineering at
     INACAP. I was the sole owner of a company's infrastructure across 8 servers in 3 regions and led the
     certification of its attendance-tracking platform before Chile's Labor Directorate (Exempt Resolution 38).
-    Today I run my own infrastructure end to end: a hosting service with clients in production and a segmented
-    on-premise private cloud with immutable backups. I build security into the whole lifecycle: CI/CD with
-    dependency and secret scanning, hardening, and vulnerability management. I design and run AI agent development
-    workflows (Claude Code, Codex) under security controls: least privilege, isolated workspaces and human approval.
+    I run a hosting service with 2 clients in production and an on-premise private cloud (Proxmox VE, OPNsense,
+    WireGuard) with segmented networks and immutable backups. My CI/CD pipelines include dependency and secret
+    scanning; on servers, hardening and vulnerability management. I use AI coding agents (Claude Code, Codex) with
+    least privilege, isolated workspaces and human approval.
 </p>
 
 <h2>Technical skills</h2>
@@ -39,7 +39,7 @@
     <p><b>Frontend:</b> JavaScript, HTML5, CSS3, Tailwind CSS, Alpine.js, React (Inertia), Vite, PWA with offline sync</p>
     <p><b>Databases:</b> MySQL 8 (geo-distributed primary-replica replication with failover), PostgreSQL, MariaDB, Redis, SQLite</p>
     <p><b>CI/CD &amp; DevSecOps:</b> GitHub Actions (lint, tests, SCA, secret scanning and deployment), Git with develop/main branching, gitleaks, composer/npm audit, Trivy, OWASP ZAP, OpenVAS/Greenbone</p>
-    <p><b>Applied AI:</b> Claude Code, Codex and LLM APIs (MiniMax); Git-based multi-agent orchestration; least-privilege agents with human approval gates; LLM-based triage of findings; faster-whisper (GPU speech-to-text)</p>
+    <p><b>Applied AI:</b> Claude Code, Codex and LLM APIs (MiniMax); local LLMs with llama.cpp on GPU; Git-based multi-agent orchestration; least-privilege agents with human approval gates; LLM-based triage of findings; faster-whisper (GPU speech-to-text)</p>
     <p><b>Infrastructure:</b> Linux (Ubuntu, Debian), Docker and Docker Compose, Nginx, Proxmox VE (KVM), OPNsense, WireGuard, authoritative DNS, email with Mailcow</p>
     <p><b>Cloud:</b> AWS (VPC, EC2, RDS Multi-AZ, WAF, KMS, Security Groups, Bastion Host) and Terraform</p>
     <p><b>Security &amp; continuity:</b> Linux hardening, HSTS/CSP, secrets management (Vaultwarden, GitHub Secrets), STRIDE threat modeling, encrypted backups with restic, GPG and age, Backblaze B2 with object lock</p>
@@ -55,9 +55,9 @@
     </div>
     <ul>
         <li>Managed hosting service for Laravel sites: 2 clients in production, each isolated with its own application and database.</li>
-        <li>Server as code: an idempotent provisioning process, validated end to end, builds a new server from scratch and can be re-applied to production with no side effects.</li>
+        <li>Idempotent server provisioning as code: builds a new server from scratch and can be re-applied to production with no side effects.</li>
         <li>On-premise private cloud on Proxmox VE with OPNsense (default deny), segmented networks and a self-managed WireGuard mesh; an edge VPS publishes services through an encrypted tunnel.</li>
-        <li>Self-hosted email platform (Mailcow) that I have run since November 2025: migrated from a VPS to the private cloud with a planned cutover and a prepared rollback; SPF, DKIM, DMARC and 2FA.</li>
+        <li>Self-hosted email platform (Mailcow) that I have run since November 2025: migrated from a VPS to the private cloud with a planned cutover window and a rollback plan; SPF, DKIM, DMARC and 2FA.</li>
         <li>Immutable backups: append-only restic repositories replicated to Backblaze B2 under object lock; restores tested from local disk and from the cloud.</li>
         <li>Monitoring with Prometheus and Grafana over the mesh, plus a custom Python agent (supervisor-agent) that checks the fleet, triages findings with a language model and alerts via Telegram.</li>
     </ul>
@@ -65,7 +65,7 @@
 
 <div class="bloque">
     <div class="cabecera">
-        <p><span class="cargo">Head of IT / Tech Lead</span> <span class="lugar">— Energiza SpA — Remote</span></p>
+        <p><span class="cargo">Head of IT</span> <span class="lugar">— Energiza SpA &amp; Sustantiva SpA — Remote</span></p>
         <span class="fecha">January 2025 – July 2026</span>
     </div>
     <ul>
@@ -97,7 +97,7 @@
     <p class="cargo">Vanadio — Biometric attendance-tracking SaaS platform</p>
     <p class="rol">Professional project · architecture design, full stack development and infrastructure</p>
     <ul>
-        <li>Multi-tenant platform serving several companies, compliant with Exempt Resolution 38 of Chile's Labor Directorate.</li>
+        <li>Multi-tenant platform used by several companies, compliant with Exempt Resolution 38 of Chile's Labor Directorate.</li>
         <li>Geographic high availability: MySQL primary-replica replication between the US and Europe over WireGuard, with automated failover via GitHub Actions and the Cloudflare API.</li>
         <li>Record integrity with SHA-256 hashing, role-based access control, encrypted off-site backups (Backblaze B2 + GPG) and a PWA with offline sync for mobile clock-in.</li>
     </ul>
@@ -109,31 +109,28 @@
         <a class="repo" href="https://github.com/c0hete/bridge">github.com/c0hete/bridge</a>
     </div>
     <ul>
-        <li>System to coordinate several AI agents (Claude, Codex, MiniMax) working in parallel on the same project: an orchestrator assigns the work and each agent reports only to it, through append-only Git mailboxes that trace every request, decision and delivery. Ran for 3 months on SoulForge with concurrent sessions across several workstreams.</li>
-        <li>Security by design: least privilege per agent (only the holder of that repository's token can write the consolidated state), delegated work applied in isolated workspaces with no commit or push, and HMAC-verified webhooks. Published as a generic template.</li>
+        <li>System to coordinate several AI agents (Claude, Codex, MiniMax) working in parallel on the same project: an orchestrator assigns the work and each agent reports only to it, through append-only Git mailboxes that log every request, decision and delivery. Used for 3 months on SoulForge with several concurrent sessions.</li>
+        <li>Least privilege per agent (only the holder of that repository's token can write the consolidated state), delegated work applied in isolated workspaces with no commit or push, and HMAC-verified webhooks. Published as a generic template.</li>
+    </ul>
+</div>
+
+<div class="bloque">
+    <p class="cargo">On-premise local LLM — GPU inference</p>
+    <p class="rol">Own project · running since December 2026</p>
+    <ul>
+        <li>Language model (gemma-4) served with llama.cpp built for CUDA on a dedicated GPU, inside an unprivileged container in the private cloud; the container has no internet egress and data is processed only on the host.</li>
+        <li>Model chosen through an evaluation of 5 candidates (classification, prompt-injection resistance and summaries). Used by the email panel and my own AI harness, with one API key per app, systemd isolation and locked-down GPU device permissions.</li>
     </ul>
 </div>
 
 <div class="bloque">
     <p class="cargo">MediNet AGT — Secure development and AWS deployment</p>
-    <p class="rol">Academic · INACAP 2026 · led a team of 4</p>
+    <p class="rol">Team lead &amp; DevSecOps · team of 4 · 2026</p>
     <ul>
         <li>Appointment-scheduling module for a healthcare system, deployed with Terraform: WAF, load balancer with TLS 1.3, two servers in separate availability zones with no public IP, and a private, encrypted Multi-AZ PostgreSQL database.</li>
         <li>Pipeline with infrastructure scanning (Trivy) and application scanning (OWASP ZAP); a failover and a controlled attack were tested live, along with STRIDE analysis and Chilean healthcare regulations.</li>
     </ul>
 </div>
-
-<div class="bloque">
-    <div class="cabecera">
-        <p class="cargo">Crono — Attendance SaaS with secure CI/CD</p>
-        <a class="repo" href="https://github.com/c0hete/CronoApp">github.com/c0hete/CronoApp</a>
-    </div>
-    <ul>
-        <li>SaaS for small businesses (Laravel 13 + PWA + Docker) with a 4-job GitHub Actions pipeline: quality (Pint + 69 PHPUnit tests), SCA (composer and pnpm audit), secrets (gitleaks over the full history) and automated deployment.</li>
-        <li>Found and fixed 3 real Symfony CVEs on the first run without breaking the tests; SECURITY.md with a remediation policy.</li>
-    </ul>
-</div>
-
 
 <p class="nota">
     <b>Other:</b> SoulForge (preservation and study project built on AzerothCore: C++ modules and a Rust/Tauri

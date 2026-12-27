@@ -57,7 +57,9 @@ class ProjectsPageTest extends TestCase
 
         $this->get('/proyectos')
             ->assertOk()
-            ->assertSeeInOrder(['Trayectoria profesional', 'Infraestructura propia', 'Software &amp; estudio', 'Académico'], false)
+            ->assertSeeInOrder(['Trayectoria profesional', 'Infraestructura propia', 'Software &amp; estudio'], false)
+            // MediNet va en "Software & estudio": el grupo "Académico" queda vacio y no se muestra
+            ->assertSeeInOrder(['Software &amp; estudio', 'MediNet AGT'], false)
             ->assertSee('data-proyecto="vanadio"', false)
             ->assertSee('id="proyecto-nube-privada-on-premise"', false)
             ->assertSee('id="m-medinet-agt"', false)

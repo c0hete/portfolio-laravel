@@ -28,10 +28,10 @@
     producción (Laravel/PHP, JavaScript, C# .NET), con foco en DevSecOps. Estudio Ingeniería en Ciberseguridad en INACAP.
     Fui el responsable único de la infraestructura de una empresa con 8 servidores en 3 regiones y lideré la
     certificación de su plataforma de control de asistencia ante la Dirección del Trabajo (Resolución 38 Exenta).
-    Hoy opero mi propia infraestructura de punta a punta: un servicio de hosting con clientes en producción y una nube
-    privada on-premise segmentada, con respaldos inmutables. Integro la seguridad en todo el ciclo: CI/CD con análisis
-    de dependencias y de secretos, hardening y gestión de vulnerabilidades. Diseño y opero flujos de desarrollo con
-    agentes de IA (Claude Code, Codex) bajo controles de seguridad: permisos mínimos, espacios aislados y aprobación humana.
+    Administro un servicio de hosting con 2 clientes en producción y una nube privada on-premise (Proxmox VE, OPNsense,
+    WireGuard) con redes segmentadas y respaldos inmutables. En CI/CD aplico análisis de dependencias y de secretos; en
+    servidores, hardening y gestión de vulnerabilidades. Uso agentes de IA en desarrollo (Claude Code, Codex) con
+    permisos mínimos, espacios aislados y aprobación humana.
 </p>
 
 <h2>Habilidades técnicas</h2>
@@ -40,7 +40,7 @@
     <p><b>Frontend:</b> JavaScript, HTML5, CSS3, Tailwind CSS, Alpine.js, React (Inertia), Vite, PWA con sincronización offline</p>
     <p><b>Bases de datos:</b> MySQL 8 (replicación Master-Slave geográfica con failover), PostgreSQL, MariaDB, Redis, SQLite</p>
     <p><b>CI/CD y DevSecOps:</b> GitHub Actions (lint, tests, SCA, secret scanning y deploy), Git con ramas develop/main, gitleaks, composer/npm audit, Trivy, OWASP ZAP, OpenVAS/Greenbone</p>
-    <p><b>IA aplicada:</b> Claude Code, Codex y APIs de modelos de lenguaje (MiniMax); orquestación multi-agente sobre Git; agentes con permisos mínimos y aprobación humana; clasificación de hallazgos con LLM; faster-whisper (voz a texto en GPU)</p>
+    <p><b>IA aplicada:</b> Claude Code, Codex y APIs de modelos de lenguaje (MiniMax); LLM locales con llama.cpp en GPU; orquestación multi-agente sobre Git; agentes con permisos mínimos y aprobación humana; clasificación de hallazgos con LLM; faster-whisper (voz a texto en GPU)</p>
     <p><b>Infraestructura:</b> Linux (Ubuntu, Debian), Docker y Docker Compose, Nginx, Proxmox VE (KVM), OPNsense, WireGuard, DNS autoritativo, correo con Mailcow</p>
     <p><b>Cloud:</b> AWS (VPC, EC2, RDS Multi-AZ, WAF, KMS, Security Groups, Bastion Host) y Terraform</p>
     <p><b>Seguridad y continuidad:</b> hardening Linux, HSTS/CSP, gestión de secretos (Vaultwarden, GitHub Secrets), análisis STRIDE, respaldos cifrados con restic, GPG y age, Backblaze B2 con bloqueo de objetos</p>
@@ -56,9 +56,9 @@
     </div>
     <ul>
         <li>Servicio de hosting administrado para sitios Laravel: 2 clientes en producción, cada uno aislado con su propia aplicación y base de datos.</li>
-        <li>Servidor reproducible como código: un aprovisionamiento idempotente, validado de punta a punta, levanta un servidor nuevo desde cero y se reaplica sobre producción sin efectos secundarios.</li>
+        <li>Aprovisionamiento idempotente del servidor como código: levanta un servidor nuevo desde cero y se puede reaplicar sobre producción sin efectos secundarios.</li>
         <li>Nube privada on-premise en Proxmox VE con OPNsense (denegación por defecto), redes segmentadas y malla WireGuard propia; un VPS de borde publica los servicios por un túnel cifrado.</li>
-        <li>Plataforma de correo autoalojada (Mailcow) que administro desde noviembre de 2025: migrada del VPS a la nube privada con corte planificado y vuelta atrás preparada; SPF, DKIM, DMARC y 2FA.</li>
+        <li>Plataforma de correo autoalojada (Mailcow) que administro desde noviembre de 2025: migrada del VPS a la nube privada con ventana de corte planificada y plan de rollback; SPF, DKIM, DMARC y 2FA.</li>
         <li>Respaldos inmutables: restic en modo solo-agregar con réplica a Backblaze B2 bajo bloqueo de objetos; restauración probada desde disco local y desde la nube.</li>
         <li>Monitoreo con Prometheus y Grafana a través de la malla, y un agente propio en Python (supervisor-agent) que revisa la flota, clasifica hallazgos con un modelo de lenguaje y alerta por Telegram.</li>
     </ul>
@@ -66,7 +66,7 @@
 
 <div class="bloque">
     <div class="cabecera">
-        <p><span class="cargo">Encargado de Área Informática / Tech Lead</span> <span class="lugar">— Energiza SpA — Remoto</span></p>
+        <p><span class="cargo">Encargado de Área Informática</span> <span class="lugar">— Energiza SpA y Sustantiva SpA — Remoto</span></p>
         <span class="fecha">Enero 2025 – Julio 2026</span>
     </div>
     <ul>
@@ -98,7 +98,7 @@
     <p class="cargo">Sistema Vanadio — Plataforma SaaS de control de asistencia biométrico</p>
     <p class="rol">Proyecto profesional · diseño de arquitectura, desarrollo full stack e infraestructura</p>
     <ul>
-        <li>Plataforma multi-tenant al servicio de varias empresas, conforme a la Resolución 38 Exenta de la Dirección del Trabajo.</li>
+        <li>Plataforma multi-tenant usada por varias empresas, conforme a la Resolución 38 Exenta de la Dirección del Trabajo.</li>
         <li>Alta disponibilidad geográfica: replicación MySQL Master-Slave entre EE.UU. y Europa sobre WireGuard, con failover automatizado vía GitHub Actions y la API de Cloudflare.</li>
         <li>Integridad de registros con hash SHA-256, control de acceso por roles, respaldos externos cifrados (Backblaze B2 + GPG) y PWA con sincronización offline para el marcaje móvil.</li>
     </ul>
@@ -110,31 +110,28 @@
         <a class="repo" href="https://github.com/c0hete/bridge">github.com/c0hete/bridge</a>
     </div>
     <ul>
-        <li>Sistema para coordinar varios agentes de IA (Claude, Codex, MiniMax) en paralelo sobre un mismo proyecto: un orquestador reparte el trabajo y cada agente le responde solo a él, mediante buzones en Git de solo agregar que dejan trazado cada pedido, decisión y entrega. Operado 3 meses en SoulForge con sesiones simultáneas en varios frentes.</li>
-        <li>Seguridad por diseño: permiso mínimo por agente (el estado consolidado solo lo escribe quien tiene el token de ese repositorio), trabajo delegado aplicado en espacios aislados sin commit ni push y webhooks con verificación HMAC. Publicado como plantilla genérica.</li>
+        <li>Sistema para coordinar varios agentes de IA (Claude, Codex, MiniMax) en paralelo sobre un mismo proyecto: un orquestador reparte el trabajo y cada agente le responde solo a él, mediante buzones en Git de solo agregar que registran cada pedido, decisión y entrega. Usado 3 meses en SoulForge con varias sesiones simultáneas.</li>
+        <li>Permiso mínimo por agente (el estado consolidado solo lo escribe quien tiene el token de ese repositorio), trabajo delegado aplicado en espacios aislados sin commit ni push y webhooks con verificación HMAC. Publicado como plantilla genérica.</li>
+    </ul>
+</div>
+
+<div class="bloque">
+    <p class="cargo">LLM local on-premise — inferencia en GPU</p>
+    <p class="rol">Proyecto propio · en operación desde diciembre de 2026</p>
+    <ul>
+        <li>Modelo de lenguaje (gemma-4) servido con llama.cpp compilado para CUDA en una GPU dedicada, dentro de un contenedor sin privilegios de la nube privada; el contenedor no tiene salida a internet y los datos se procesan solo en el host.</li>
+        <li>Modelo elegido con una evaluación de 5 candidatos (clasificación, resistencia a inyección de prompts y resúmenes). Lo usan el panel de correo y un arnés de IA propio, con una clave de API por aplicación, aislamiento por systemd y permisos de la GPU restringidos.</li>
     </ul>
 </div>
 
 <div class="bloque">
     <p class="cargo">MediNet AGT — Desarrollo seguro y despliegue en AWS</p>
-    <p class="rol">Académico · INACAP 2026 · líder de un equipo de 4 personas</p>
+    <p class="rol">Líder de equipo y DevSecOps · equipo de 4 personas · 2026</p>
     <ul>
         <li>Módulo de agenda y citas de un sistema de salud, desplegado con Terraform: WAF, balanceador con TLS 1.3, dos servidores en zonas distintas sin IP pública y PostgreSQL privado y cifrado en Multi-AZ.</li>
         <li>Pipeline con escaneo de infraestructura (Trivy) y de la aplicación (OWASP ZAP); se probaron en vivo un failover y un ataque controlado, con análisis STRIDE y normativa chilena de salud.</li>
     </ul>
 </div>
-
-<div class="bloque">
-    <div class="cabecera">
-        <p class="cargo">Crono — SaaS de control de asistencia con CI/CD seguro</p>
-        <a class="repo" href="https://github.com/c0hete/CronoApp">github.com/c0hete/CronoApp</a>
-    </div>
-    <ul>
-        <li>SaaS para PYMEs (Laravel 13 + PWA + Docker) con pipeline GitHub Actions de 4 jobs: calidad (Pint + 69 tests PHPUnit), SCA (composer y pnpm audit), secretos (gitleaks sobre todo el historial) y deploy automatizado.</li>
-        <li>Detecté y remedié 3 CVEs reales de Symfony en el primer run sin romper los tests; SECURITY.md con política de remediación.</li>
-    </ul>
-</div>
-
 
 <p class="nota">
     <b>Otros:</b> SoulForge (preservación y estudio sobre AzerothCore: módulos en C++ y launcher en Rust/Tauri con

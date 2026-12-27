@@ -8,7 +8,7 @@
 
     $experiencia = [
         ['2026 — Presente', 'Infraestructura y hosting', 'Independiente', 'Hosting administrado con 2 clientes en producción, sobre una nube privada on-premise con respaldos inmutables.'],
-        ['Ene 2025 — Jul 2026', 'Encargado de Área Informática / Tech Lead', 'Energiza SpA', 'Responsable único de 8 servidores en 3 regiones. Lideré la certificación de Vanadio ante la Dirección del Trabajo.'],
+        ['Ene 2025 — Jul 2026', 'Encargado de Área Informática', 'Energiza SpA y Sustantiva SpA', 'Responsable único de 8 servidores en 3 regiones. Lideré la certificación de Vanadio ante la Dirección del Trabajo.'],
         ['Ene 2023 — Ene 2025', 'Desarrollador Full Stack', 'Energiza SpA', 'Aplicaciones Laravel de control de asistencia, APIs REST e integración biométrica en C# .NET.'],
     ];
 
@@ -17,7 +17,7 @@
         'Frontend' => ['JavaScript', 'Tailwind CSS', 'Alpine.js', 'React', 'Vite', 'PWA'],
         'Infraestructura y cloud' => ['Linux', 'Docker', 'Nginx', 'Proxmox VE', 'WireGuard', 'AWS', 'Terraform'],
         'Seguridad y CI/CD' => ['GitHub Actions', 'gitleaks', 'SCA', 'OWASP ZAP', 'Trivy', 'OpenVAS', 'Hardening'],
-        'IA aplicada' => ['Claude Code', 'Codex', 'Orquestación de agentes', 'APIs de LLM', 'Whisper'],
+        'IA aplicada' => ['Claude Code', 'Codex', 'Orquestación de agentes', 'APIs de LLM', 'LLM local (llama.cpp)', 'Whisper'],
     ];
 @endphp
 
@@ -45,10 +45,9 @@
 
             <p class="mt-6 max-w-2xl text-base md:text-lg text-slate-300 leading-relaxed">
                 Más de 3 años desarrollando y operando aplicaciones en producción con
-                <span class="text-white">Laravel/PHP</span>. Integro la seguridad en todo el ciclo, del código al
-                despliegue, y hoy opero mi propia infraestructura: hosting con clientes en producción y una nube privada
-                on-premise con respaldos inmutables. También diseño flujos de desarrollo con agentes de IA, con permisos
-                mínimos y aprobación humana.
+                <span class="text-white">Laravel/PHP</span>. Administro un hosting con clientes en producción y una nube
+                privada on-premise con respaldos inmutables; en CI/CD aplico análisis de dependencias y de secretos. Uso
+                agentes de IA en desarrollo con permisos mínimos y aprobación humana.
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-3">

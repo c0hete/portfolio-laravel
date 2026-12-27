@@ -13,16 +13,16 @@
             'actual' => true,
             'logros' => [
                 'Hosting administrado para sitios Laravel: <b>2 clientes en producción</b>, cada uno aislado con su propia aplicación y base de datos.',
-                'Servidor reproducible como código: un aprovisionamiento idempotente, validado de punta a punta, levanta un servidor nuevo desde cero y se reaplica sobre producción sin efectos secundarios.',
+                'Aprovisionamiento idempotente del servidor como código: levanta un servidor nuevo desde cero y se puede reaplicar sobre producción sin efectos secundarios.',
                 'Nube privada on-premise en Proxmox VE con OPNsense (denegación por defecto), redes segmentadas y malla WireGuard propia; un VPS de borde publica los servicios por un túnel cifrado.',
-                'Plataforma de correo autoalojada (Mailcow) que administro desde noviembre de 2025, migrada a la nube privada con corte planificado y vuelta atrás preparada.',
+                'Plataforma de correo autoalojada (Mailcow) que administro desde noviembre de 2025, migrada a la nube privada con ventana de corte planificada y plan de rollback.',
                 'Respaldos inmutables con restic y réplica a Backblaze B2 bajo bloqueo de objetos; <b>restauración probada</b> desde disco local y desde la nube.',
                 'Monitoreo con Prometheus y Grafana, y un agente propio en Python que revisa la flota, clasifica hallazgos con un modelo de lenguaje y alerta por Telegram.',
             ],
         ],
         [
-            'cargo' => 'Encargado de Área Informática / Tech Lead',
-            'lugar' => 'Energiza SpA · Remoto',
+            'cargo' => 'Encargado de Área Informática',
+            'lugar' => 'Energiza SpA y Sustantiva SpA · Remoto',
             'fechas' => 'Ene 2025 — Jul 2026',
             'actual' => false,
             'logros' => [
@@ -55,7 +55,7 @@
         'Cloud' => ['AWS (VPC, EC2, RDS, WAF, KMS)', 'Terraform', 'Backblaze B2'],
         'Seguridad' => ['OpenVAS / Greenbone', 'OWASP ZAP', 'Trivy', 'gitleaks', 'SCA', 'Hardening', 'fail2ban', 'GPG / age', 'STRIDE'],
         'CI/CD' => ['GitHub Actions', 'Git Flow', 'Deploy con Docker'],
-        'IA aplicada' => ['Claude Code', 'Codex', 'APIs de LLM (MiniMax)', 'Orquestación multi-agente', 'Agentes con permisos mínimos', 'Clasificación con LLM', 'faster-whisper'],
+        'IA aplicada' => ['Claude Code', 'Codex', 'APIs de LLM (MiniMax)', 'LLM locales (llama.cpp)', 'Orquestación multi-agente', 'Agentes con permisos mínimos', 'Clasificación con LLM', 'faster-whisper'],
         'Observabilidad' => ['Prometheus', 'Grafana', 'Uptime Kuma', 'Vector', 'Superset'],
     ];
 

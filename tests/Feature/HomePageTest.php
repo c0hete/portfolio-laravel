@@ -62,7 +62,7 @@ class HomePageTest extends TestCase
             ->assertSeeInOrder(['Vanadio', 'Nube privada on-premise', 'Hosting administrado', 'Bridge'])
             ->assertSee('/proyectos#vanadio', false)
             ->assertSee('/proyectos#bridge', false)
-            ->assertSee('Ver los 13 proyectos');
+            ->assertSee('Ver los 14 proyectos');
     }
 
     public function test_las_metricas_de_seguridad_salen_de_los_datos_reales(): void
