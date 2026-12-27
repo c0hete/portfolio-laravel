@@ -7,6 +7,8 @@ body {
     font-family: Lato, Calibri, Carlito, "Segoe UI", sans-serif;
     font-size: 10pt;
     line-height: 1.3;
+    /* Sin ligaduras: un ATS que no normaliza leeria "certiﬁcación" y no encontraria la palabra. */
+    font-variant-ligatures: none;
     color: #1d1d1f;
 }
 a { color: inherit; text-decoration: none; }

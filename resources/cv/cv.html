@@ -25,24 +25,21 @@
 <h2>Perfil profesional</h2>
 <p>
     Desarrollador Full Stack e ingeniero de infraestructura con más de 3 años construyendo y operando aplicaciones en
-    producción (Laravel/PHP, JavaScript, C# .NET), con foco en DevSecOps. Estudio Ingeniería en Ciberseguridad en INACAP.
-    Fui el responsable único de la infraestructura de una empresa con 8 servidores en 3 regiones y lideré la
-    certificación de su plataforma de control de asistencia ante la Dirección del Trabajo (Resolución 38 Exenta).
-    Administro un servicio de hosting con 2 clientes en producción y una nube privada on-premise (Proxmox VE, OPNsense,
-    WireGuard) con redes segmentadas y respaldos inmutables. En CI/CD aplico análisis de dependencias y de secretos; en
-    servidores, hardening y gestión de vulnerabilidades. Uso agentes de IA en desarrollo (Claude Code, Codex) con
-    permisos mínimos, espacios aislados y aprobación humana.
+    producción (Laravel/PHP, JavaScript, C# .NET), con foco en DevSecOps. Fui el responsable único de 8 servidores en
+    3 regiones y lideré la certificación de una plataforma de control de asistencia ante la Dirección del Trabajo.
+    Administro un hosting con 2 clientes en producción y una nube privada on-premise. Estudio Ingeniería en
+    Ciberseguridad en INACAP. Trabajo remoto; híbrido conversable.
 </p>
 
 <h2>Habilidades técnicas</h2>
 <div class="habilidades">
-    <p><b>Backend y APIs:</b> Laravel 10–13, PHP 8.2–8.4, APIs REST, C# .NET 8 (API puente para hardware biométrico), Python, Node.js</p>
-    <p><b>Frontend:</b> JavaScript, HTML5, CSS3, Tailwind CSS, Alpine.js, React (Inertia), Vite, PWA con sincronización offline</p>
+    <p><b>Backend y APIs:</b> Laravel 10–13, PHP 8.2–8.4, APIs REST, C# .NET 8 (API puente para hardware biométrico), Python, Node.js (operación de servicios)</p>
+    <p><b>Frontend:</b> JavaScript, TypeScript, HTML5, CSS3, Tailwind CSS, Alpine.js, React con Inertia (uso puntual), Vite, PWA con sincronización offline</p>
     <p><b>Bases de datos:</b> MySQL 8 (replicación Master-Slave geográfica con failover), PostgreSQL, MariaDB, Redis, SQLite</p>
-    <p><b>CI/CD y DevSecOps:</b> GitHub Actions (lint, tests, SCA, secret scanning y deploy), Git con ramas develop/main, gitleaks, composer/npm audit, Trivy, OWASP ZAP, OpenVAS/Greenbone</p>
-    <p><b>IA aplicada:</b> Claude Code, Codex y APIs de modelos de lenguaje (MiniMax); LLM locales con llama.cpp en GPU; orquestación multi-agente sobre Git; agentes con permisos mínimos y aprobación humana; clasificación de hallazgos con LLM; faster-whisper (voz a texto en GPU)</p>
-    <p><b>Infraestructura:</b> Linux (Ubuntu, Debian), Docker y Docker Compose, Nginx, Proxmox VE (KVM), OPNsense, WireGuard, DNS autoritativo, correo con Mailcow</p>
-    <p><b>Cloud:</b> AWS (VPC, EC2, RDS Multi-AZ, WAF, KMS, Security Groups, Bastion Host) y Terraform</p>
+    <p><b>CI/CD y DevSecOps:</b> GitHub Actions (lint, tests con PHPUnit, SCA, secret scanning y deploy), Git con ramas develop/main, gitleaks, composer/npm audit, Trivy, OWASP ZAP, OpenVAS/Greenbone; metodologías ágiles (Scrum)</p>
+    <p><b>IA aplicada:</b> Claude Code, Codex y APIs de modelos de lenguaje (MiniMax); LLM locales con llama.cpp en GPU; orquestación multi-agente sobre Git; agentes con mínimo privilegio y aprobación humana; clasificación de hallazgos con LLM; faster-whisper (voz a texto en GPU)</p>
+    <p><b>Infraestructura:</b> Linux (Ubuntu, Debian), scripting en Bash, Docker y Docker Compose, Nginx, virtualización con Proxmox VE (KVM), firewall OPNsense, VPN WireGuard, DNS autoritativo, correo con Mailcow</p>
+    <p><b>Cloud:</b> AWS (IAM, VPC, EC2, RDS Multi-AZ, WAF, KMS, Security Groups, Bastion Host, control de costos) e infraestructura como código con Terraform</p>
     <p><b>Seguridad y continuidad:</b> hardening Linux, HSTS/CSP, gestión de secretos (Vaultwarden, GitHub Secrets), análisis STRIDE, respaldos cifrados con restic, GPG y age, Backblaze B2 con bloqueo de objetos</p>
     <p><b>Observabilidad:</b> Prometheus, Grafana, Uptime Kuma, Vector y Superset</p>
 </div>
@@ -51,16 +48,17 @@
 
 <div class="bloque">
     <div class="cabecera">
-        <p><span class="cargo">Infraestructura y hosting</span> <span class="lugar">— Independiente — Remoto</span></p>
-        <span class="fecha">2026 – Presente</span>
+        <p><span class="cargo">Administrador de infraestructura y hosting</span> <span class="lugar">— Independiente — Remoto</span></p>
+        <span class="fecha">Julio 2026 – Presente</span>
     </div>
     <ul>
         <li>Servicio de hosting administrado para sitios Laravel: 2 clientes en producción, cada uno aislado con su propia aplicación y base de datos.</li>
-        <li>Aprovisionamiento idempotente del servidor como código: levanta un servidor nuevo desde cero y se puede reaplicar sobre producción sin efectos secundarios.</li>
-        <li>Nube privada on-premise en Proxmox VE con OPNsense (denegación por defecto), redes segmentadas y malla WireGuard propia; un VPS de borde publica los servicios por un túnel cifrado.</li>
-        <li>Plataforma de correo autoalojada (Mailcow) que administro desde noviembre de 2025: migrada del VPS a la nube privada con ventana de corte planificada y plan de rollback; SPF, DKIM, DMARC y 2FA.</li>
+        <li>Infraestructura como código (IaC): aprovisionamiento idempotente que levanta un servidor nuevo desde cero y se puede reaplicar sobre producción sin efectos secundarios.</li>
+        <li>Nube privada on-premise en Proxmox VE con firewall OPNsense (denegación por defecto), redes segmentadas y VPN en malla con WireGuard; un VPS de borde publica los servicios por un túnel cifrado.</li>
+        <li>Plataforma de correo autoalojada (Mailcow): migrada del VPS a la nube privada con ventana de corte planificada y plan de rollback; SPF, DKIM, DMARC y 2FA.</li>
         <li>Respaldos inmutables: restic en modo solo-agregar con réplica a Backblaze B2 bajo bloqueo de objetos; restauración probada desde disco local y desde la nube.</li>
         <li>Monitoreo con Prometheus y Grafana a través de la malla, y un agente propio en Python (supervisor-agent) que revisa la flota, clasifica hallazgos con un modelo de lenguaje y alerta por Telegram.</li>
+        <li>Gestión de incidentes: detecté y contuve un abuso de envío de spam desde una credencial SMTP robada y un formulario de contacto usado como relé, rastreándolo en los logs de Postfix.</li>
     </ul>
 </div>
 
@@ -72,10 +70,11 @@
     <ul>
         <li>Responsable único de la infraestructura tecnológica y la continuidad operativa tras la reducción del equipo: 8 VPS en 3 regiones (~40 vCPU, ~106 GB RAM, ~3.4 TB) y ~1.25 TB en Object Storage S3.</li>
         <li>Lideré la solicitud y la documentación técnica de certificación del sistema Vanadio ante la Dirección del Trabajo (Resolución 38 Exenta): enrolamiento, integridad criptográfica de marcaciones, transmisión segura, disponibilidad y seguridad general.</li>
-        <li>Análisis de vulnerabilidades con OpenVAS/Greenbone en producción, con gestión de hallazgos y falsos positivos justificados: 0 vulnerabilidades Critical/High/Medium/Low en el host principal de Vanadio.</li>
+        <li>Análisis de vulnerabilidades con OpenVAS/Greenbone en producción: 0 hallazgos abiertos (de Critical a Low) en el host principal de Vanadio, con los falsos positivos justificados.</li>
         <li>Operación de las plataformas de la empresa: Vanadio, videoconferencia BigBlueButton y aula virtual Moodle.</li>
-        <li>Migración de hosting compartido a VPS: 178 buzones de correo, 2 plataformas Moodle (actualización 3.11 → 5.0) y DNS autoritativo propio.</li>
-        <li>Hardening del SDLC (HSTS/CSP, secretos por variables de entorno, RBAC, fail2ban), respaldos en 3 capas con cifrado GPG AES-256 y pipeline de telemetría propio (Nginx → Vector → Postgres → Superset).</li>
+        <li>AWS: gestión de IAM (cuentas para usuarios externos de pentesting) y control de presupuestos y costos.</li>
+        <li>Migración de hosting compartido a VPS: 178 buzones de correo, 2 plataformas Moodle (actualización de 3.11 a 5.0) y DNS autoritativo propio.</li>
+        <li>Hardening del SDLC (HSTS/CSP, secretos por variables de entorno, RBAC, fail2ban), respaldos en 3 capas con cifrado GPG AES-256 y pipeline de telemetría propio (Nginx, Vector, Postgres y Superset).</li>
     </ul>
 </div>
 
@@ -86,6 +85,7 @@
     </div>
     <ul>
         <li>Aplicaciones empresariales en Laravel para control de asistencia, permisos, delegación de roles y reportería laboral, con dashboards multi-empresa.</li>
+        <li>ERP de farmacias en Laravel: ventas con carrito de compra, inventario por lote y vencimientos, recetas médicas, proveedores y sucursales, con facturación electrónica para emitir documentos tributarios al SII.</li>
         <li>APIs REST para sincronizar dispositivos biométricos con las bases de datos de la empresa.</li>
         <li>Integración de lectores de huella HID DigitalPersona mediante el SDK del fabricante y una API puente en C# .NET 8.</li>
         <li>Despliegue en infraestructura Linux y cloud, con trabajo en Git dentro de un equipo distribuido.</li>

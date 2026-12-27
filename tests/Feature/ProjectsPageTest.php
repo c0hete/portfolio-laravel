@@ -74,6 +74,6 @@ class ProjectsPageTest extends TestCase
         $this->get('/sobre-mi')
             ->assertOk()
             ->assertSee('Ene 2025 — Jul 2026')
-            ->assertSeeInOrder(['Infraestructura y hosting', '2026 — Presente', 'Energiza SpA']);
+            ->assertSeeInOrder(['Administrador de infraestructura y hosting', 'Jul 2026 — Presente', 'Energiza SpA']);
     }
 }

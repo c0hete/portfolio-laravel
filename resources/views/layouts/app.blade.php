@@ -7,7 +7,7 @@
     {{-- Título y descripción (cada vista puede sobreescribir con sus propias secciones) --}}
     @php
         $metaTitle = trim($__env->yieldContent('title', 'José Alvarado Mazzei — Full Stack Developer & DevSecOps Engineer'));
-        $metaDescription = trim($__env->yieldContent('description', 'Full Stack Developer & DevSecOps Engineer con más de 3 años en producción: Laravel/PHP, infraestructura Linux, cloud y DevSecOps. Temuco, Chile. Disponible para trabajo remoto.'));
+        $metaDescription = trim($__env->yieldContent('description', 'Full Stack Developer & DevSecOps Engineer con más de 3 años en producción: Laravel/PHP, infraestructura Linux, cloud y DevSecOps. Temuco, Chile. Trabajo remoto; híbrido conversable.'));
         $canonical = url()->current();
         $ogImage = asset('assets/img/am-correo.png');
     @endphp

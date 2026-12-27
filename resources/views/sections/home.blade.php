@@ -7,7 +7,7 @@
     $hayMetricas = $th['total'] > 0 || $bn['total'] > 0;
 
     $experiencia = [
-        ['2026 — Presente', 'Infraestructura y hosting', 'Independiente', 'Hosting administrado con 2 clientes en producción, sobre una nube privada on-premise con respaldos inmutables.'],
+        ['Jul 2026 — Presente', 'Administrador de infraestructura y hosting', 'Independiente', 'Hosting administrado con 2 clientes en producción y una nube privada on-premise propia, con respaldos inmutables.'],
         ['Ene 2025 — Jul 2026', 'Encargado de Área Informática', 'Energiza SpA', 'Responsable único de 8 servidores en 3 regiones. Lideré la certificación de Vanadio ante la Dirección del Trabajo.'],
         ['Ene 2023 — Ene 2025', 'Desarrollador Full Stack', 'Energiza SpA', 'Aplicaciones Laravel de control de asistencia, APIs REST e integración biométrica en C# .NET.'],
     ];
@@ -33,7 +33,7 @@
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
                 </span>
-                Disponible para trabajar · Remoto desde Temuco, Chile
+                Disponible para trabajar · Remoto desde Temuco, Chile (híbrido conversable)
             </p>
 
             <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.05]">

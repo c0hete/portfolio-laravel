@@ -7,17 +7,18 @@
     // Mantener alineado con el CV (resources/cv/cv.html).
     $experiencia = [
         [
-            'cargo' => 'Infraestructura y hosting',
+            'cargo' => 'Administrador de infraestructura y hosting',
             'lugar' => 'Independiente · Remoto',
-            'fechas' => '2026 — Presente',
+            'fechas' => 'Jul 2026 — Presente',
             'actual' => true,
             'logros' => [
                 'Hosting administrado para sitios Laravel: <b>2 clientes en producción</b>, cada uno aislado con su propia aplicación y base de datos.',
-                'Aprovisionamiento idempotente del servidor como código: levanta un servidor nuevo desde cero y se puede reaplicar sobre producción sin efectos secundarios.',
-                'Nube privada on-premise en Proxmox VE con OPNsense (denegación por defecto), redes segmentadas y malla WireGuard propia; un VPS de borde publica los servicios por un túnel cifrado.',
-                'Plataforma de correo autoalojada (Mailcow) que administro desde noviembre de 2025, migrada a la nube privada con ventana de corte planificada y plan de rollback.',
+                'Infraestructura como código (IaC): aprovisionamiento idempotente que levanta un servidor nuevo desde cero y se puede reaplicar sobre producción sin efectos secundarios.',
+                'Nube privada on-premise en Proxmox VE con firewall OPNsense (denegación por defecto), redes segmentadas y VPN en malla con WireGuard; un VPS de borde publica los servicios por un túnel cifrado.',
+                'Plataforma de correo autoalojada (Mailcow), migrada a la nube privada con ventana de corte planificada y plan de rollback.',
                 'Respaldos inmutables con restic y réplica a Backblaze B2 bajo bloqueo de objetos; <b>restauración probada</b> desde disco local y desde la nube.',
                 'Monitoreo con Prometheus y Grafana, y un agente propio en Python que revisa la flota, clasifica hallazgos con un modelo de lenguaje y alerta por Telegram.',
+                'Gestión de incidentes: detecté y contuve un abuso de envío de spam desde una credencial SMTP robada y un formulario de contacto usado como relé, rastreándolo en los logs de Postfix.',
             ],
         ],
         [
@@ -28,9 +29,10 @@
             'logros' => [
                 'Responsable único de la infraestructura y la continuidad operativa: <b>8 VPS en 3 regiones</b> (~40 vCPU, ~106 GB RAM, ~3.4 TB) y ~1.25 TB en Object Storage.',
                 'Lideré la certificación del sistema Vanadio ante la <b>Dirección del Trabajo</b> (Resolución 38 Exenta): integridad criptográfica, transmisión segura y disponibilidad.',
-                'Análisis de vulnerabilidades con OpenVAS/Greenbone en producción: <b>0 hallazgos Critical/High/Medium/Low</b> en el host principal.',
+                'Análisis de vulnerabilidades con OpenVAS/Greenbone en producción: <b>0 hallazgos abiertos (de Critical a Low)</b> en el host principal, con los falsos positivos justificados.',
                 'Operación de las plataformas de la empresa: Vanadio, videoconferencia BigBlueButton y aula virtual Moodle.',
-                'Migración de hosting compartido a VPS: 178 buzones de correo, 2 plataformas Moodle (3.11 → 5.0) y DNS autoritativo propio.',
+                'AWS: gestión de IAM (cuentas para usuarios externos de pentesting) y control de presupuestos y costos.',
+                'Migración de hosting compartido a VPS: 178 buzones de correo, 2 plataformas Moodle (de 3.11 a 5.0) y DNS autoritativo propio.',
                 'Hardening del SDLC (HSTS/CSP, secretos fuera del código, RBAC, fail2ban) y respaldos en 3 capas con cifrado GPG AES-256.',
             ],
         ],
@@ -41,6 +43,7 @@
             'actual' => false,
             'logros' => [
                 'Aplicaciones empresariales en Laravel para control de asistencia, permisos, delegación de roles y reportería, con dashboards multi-empresa.',
+                'ERP de farmacias en Laravel: ventas con carrito de compra, inventario por lote y vencimientos, recetas médicas, proveedores y sucursales, con facturación electrónica para emitir documentos tributarios al SII.',
                 'APIs REST para sincronizar dispositivos biométricos con las bases de datos de la empresa.',
                 'Integración de lectores de huella HID DigitalPersona mediante el SDK del fabricante y una API puente en <b>C# .NET 8</b>.',
             ],
@@ -49,12 +52,12 @@
 
     $habilidades = [
         'Backend y APIs' => ['Laravel 10–13', 'PHP 8.2–8.4', 'APIs REST', 'Sanctum', 'Spatie RBAC', 'C# .NET 8', 'Python', 'Node.js'],
-        'Frontend' => ['JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Alpine.js', 'React (Inertia)', 'Blade', 'Vite', 'PWA'],
+        'Frontend' => ['JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Alpine.js', 'React (Inertia)', 'Blade', 'Vite', 'PWA'],
         'Bases de datos' => ['MySQL 8 (replicación)', 'PostgreSQL', 'MariaDB', 'Redis', 'SQLite'],
-        'Infraestructura' => ['Ubuntu', 'Debian', 'Docker / Compose', 'Nginx', 'Proxmox VE', 'OPNsense', 'WireGuard', 'systemd'],
+        'Infraestructura' => ['Ubuntu', 'Debian', 'Bash', 'Docker / Compose', 'Nginx', 'Proxmox VE', 'OPNsense', 'WireGuard', 'systemd'],
         'Cloud' => ['AWS (VPC, EC2, RDS, WAF, KMS)', 'Terraform', 'Backblaze B2'],
         'Seguridad' => ['OpenVAS / Greenbone', 'OWASP ZAP', 'Trivy', 'gitleaks', 'SCA', 'Hardening', 'fail2ban', 'GPG / age', 'STRIDE'],
-        'CI/CD' => ['GitHub Actions', 'Git Flow', 'Deploy con Docker'],
+        'CI/CD' => ['GitHub Actions', 'Git Flow', 'PHPUnit', 'Deploy con Docker', 'Scrum'],
         'IA aplicada' => ['Claude Code', 'Codex', 'APIs de LLM (MiniMax)', 'LLM locales (llama.cpp)', 'Orquestación multi-agente', 'Agentes con permisos mínimos', 'Clasificación con LLM', 'faster-whisper'],
         'Observabilidad' => ['Prometheus', 'Grafana', 'Uptime Kuma', 'Vector', 'Superset'],
     ];
